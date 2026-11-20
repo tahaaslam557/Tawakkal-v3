@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a wholesale seafood enquiry for restaurants, caterers and retailers in Karachi.">
+  <title>Wholesale Orders | Namak &amp; Tide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="wholesale.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="market-bar"><span>SEAFOOD MARKET</span><span>KARACHI, PAKISTAN</span></div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Namak<span>&amp;</span>Tide<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="shop.html">Shop</a><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a><a href="wholesale.html" aria-current="page">Wholesale Orders</a></nav>
+      <a class="bag" href="shop.html#cart">Bag <span id="cart-count">0</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wholesale-hero"><div class="wrap">
+      <p class="eyebrow">FOR RESTAURANTS, CATERERS &amp; RETAILERS</p>
+      <h1>Wholesale seafood</h1>
+      <p>Tell us what you need, how much you need, and when you need it.</p>
+    </div></section>
+    <section class="wrap wholesale-layout" aria-labelledby="wholesale-title">
+      <div>
+        <h2 id="wholesale-title">Prepare a bulk order enquiry</h2>
+        <p>Include your preferred seafood, cut, and delivery or pickup date.</p>
+        <p>This preview creates a request you can copy. It does not send the enquiry.</p>
+      </div>
+      <form id="wholesale-form" class="wholesale-form">
+        <label>Business name<input name="business" autocomplete="organization" maxlength="100" required></label>
+        <label>Contact name<input name="contact" autocomplete="name" maxlength="100" required></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+        <label>Seafood and preferred cuts<textarea name="products" rows="3" maxlength="500" required></textarea></label>
+        <label>Estimated total weight (kg)<input name="weight" type="number" min="0.5" step="0.5" required></label>
+        <label>Preferred date (optional)<input name="date" type="date"></label>
+        <label>Karachi area or pickup preference<input name="fulfilment" maxlength="100" required></label>
+        <button class="button button-dark" type="submit">Prepare enquiry</button>
+        <div id="wholesale-result" hidden>
+          <label>Enquiry summary<textarea id="wholesale-summary" rows="8" readonly></textarea></label>
+          <button class="button button-outline" type="button" id="copy-enquiry">Copy enquiry</button>
+        </div>
+        <p id="wholesale-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">Namak<span>&amp;</span>Tide<span class="brand-dot">.</span></a>
+        <p>Fish and seafood for Pakistani kitchens.</p>
+      </div>
+      <div class="footer-links">
+        <h2>Explore</h2>
+        <a href="shop.html">Shop seafood</a>
+        <a href="about.html">About Us</a>
+        <a href="wholesale.html">Wholesale Orders</a>
+      </div>
+      <div class="footer-links">
+        <h2>Get in touch</h2>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <p>Karachi, Sindh, Pakistan</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <small>&copy; Namak &amp; Tide</small>
+      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+</body>
+</html>

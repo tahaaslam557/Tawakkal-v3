@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore fish, prawns and more at Namak & Tide, a seafood market for Pakistani kitchens.">
+  <title>Namak &amp; Tide | Seafood Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="shop.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="market-bar"><span>SEAFOOD MARKET</span><span>KARACHI, PAKISTAN</span></div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Namak<span>&amp;</span>Tide<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About Us</a><a href="shop.html">Shop</a><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a><a href="wholesale.html">Wholesale Orders</a></nav>
+      <button class="bag" id="open-cart" type="button">Bag <span id="cart-count">0</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true" data-src="hero.mp4"></video>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">THE KARACHI SEAFOOD MARKET</p>
+          <h1>Fresh from the <span>coast.</span></h1>
+          <p>Fish and seafood for Pakistani kitchens.</p>
+          <a class="button button-light" href="#shop">Shop the catch</a>
+        </div>
+      </div>
+      <button type="button" id="video-toggle" class="video-toggle" hidden>Play video</button>
+    </section>
+    <section class="wrap categories" aria-labelledby="categories-title">
+      <h2 id="categories-title">Shop by category</h2>
+      <div class="category-grid">
+        <a href="#shop" data-category-link="fish"><img src="assets/paplet.jpg" alt="" loading="lazy"><span>Fish</span></a>
+        <a href="#shop" data-category-link="prawns"><img src="assets/prawns.jpg" alt="" loading="lazy"><span>Prawns</span></a>
+        <a href="#shop" data-category-link="other"><img src="assets/squid.jpg" alt="" loading="lazy"><span>Other seafood</span></a>
+      </div>
+    </section>
+    <section id="shop" class="wrap shop" aria-labelledby="shop-title">
+      <div class="shop-heading">
+        <div><p class="eyebrow">THE FISH COUNTER</p><h2 id="shop-title">Explore the catch</h2></div>
+        <label class="search"><span class="sr-only">Search seafood</span><input id="search" type="search" placeholder="Search seafood"></label>
+      </div>
+      <div class="filters" aria-label="Seafood categories">
+        <button type="button" data-filter="all" aria-pressed="true">All seafood</button>
+        <button type="button" data-filter="fish" aria-pressed="false">Fish</button>
+        <button type="button" data-filter="prawns" aria-pressed="false">Prawns</button>
+        <button type="button" data-filter="other" aria-pressed="false">Other seafood</button>
+      </div>
+      <p id="results" class="sr-only" role="status"></p>
+      <section class="catalogue-group" aria-labelledby="catalogue-fish" data-catalogue-group>
+        <h3 id="catalogue-fish">Fish</h3>
+        <div class="products">
+          <article class="product" data-id="paplet" data-category="fish" data-price="2200">
+            <img src="assets/paplet.jpg" alt="Whole silver pomfret on ice" width="627" height="627">
+            <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Silver Paplet</h3><p>Silver pomfret</p>
+            <div class="product-bottom"><p><strong>Rs. 2,200</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Silver Paplet to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="surmai" data-category="fish" data-price="1650">
+            <img src="assets/surmai.jpg" alt="Raw kingfish steaks on ice" width="627" height="627">
+            <div class="product-body"><p class="product-type">FISH STEAKS</p><h3>Surmai Steaks</h3><p>Kingfish steaks</p>
+            <div class="product-bottom"><p><strong>Rs. 1,650</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Surmai Steaks to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="snapper" data-category="fish" data-price="1900">
+            <img src="assets/snapper.jpg" width="443" height="443" alt="Whole red snapper" loading="lazy">
+            <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Red Snapper</h3><p>Whole red snapper</p>
+            <div class="product-bottom"><p><strong>Rs. 1,900</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Red Snapper to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="rohu" data-category="fish" data-price="980">
+            <img src="assets/rohu.jpg" width="444" height="443" alt="Whole freshwater carp" loading="lazy">
+            <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Rohu</h3><p>Whole freshwater carp</p>
+            <div class="product-bottom"><p><strong>Rs. 980</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Rohu to bag">+</button></div></div>
+          </article>
+        </div>
+      </section>
+      <section class="catalogue-group" aria-labelledby="catalogue-prawns" data-catalogue-group>
+        <h3 id="catalogue-prawns">Prawns</h3>
+        <div class="products">
+          <article class="product" data-id="prawns" data-category="prawns" data-price="1850">
+            <img src="assets/prawns.jpg" alt="Raw tiger prawns on ice" width="627" height="627">
+            <div class="product-body"><p class="product-type">PRAWNS</p><h3>Tiger Prawns</h3><p>Large, shell-on prawns</p>
+            <div class="product-bottom"><p><strong>Rs. 1,850</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Tiger Prawns to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="white-prawns" data-category="prawns" data-price="1450">
+            <img src="assets/white-prawns.jpg" width="443" height="443" alt="Medium shell-on prawns" loading="lazy">
+            <div class="product-body"><p class="product-type">PRAWNS</p><h3>White Prawns</h3><p>Medium shell-on prawns</p>
+            <div class="product-bottom"><p><strong>Rs. 1,450</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of White Prawns to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="peeled-prawns" data-category="prawns" data-price="2100">
+            <img src="assets/peeled-prawns.jpg" width="444" height="443" alt="Raw prawns with shells removed" loading="lazy">
+            <div class="product-body"><p class="product-type">PRAWNS</p><h3>Peeled Prawns</h3><p>Raw prawns with shells removed</p>
+            <div class="product-bottom"><p><strong>Rs. 2,100</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Peeled Prawns to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="king-prawns" data-category="prawns" data-price="2450">
+            <img src="assets/king-prawns.jpg" width="443" height="444" alt="Extra-large shell-on prawns" loading="lazy">
+            <div class="product-body"><p class="product-type">PRAWNS</p><h3>King Prawns</h3><p>Extra-large shell-on prawns</p>
+            <div class="product-bottom"><p><strong>Rs. 2,450</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of King Prawns to bag">+</button></div></div>
+          </article>
+        </div>
+      </section>
+      <section class="catalogue-group" aria-labelledby="catalogue-other" data-catalogue-group>
+        <h3 id="catalogue-other">Other seafood</h3>
+        <div class="products">
+          <article class="product" data-id="squid" data-category="other" data-price="1250">
+            <img src="assets/squid.jpg" alt="Whole raw squid on ice" width="627" height="627">
+            <div class="product-body"><p class="product-type">SQUID</p><h3>Whole Squid</h3><p>Whole squid with tentacles</p>
+            <div class="product-bottom"><p><strong>Rs. 1,250</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Whole Squid to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="crab" data-category="other" data-price="1390">
+            <img src="assets/crab.jpg" width="444" height="444" alt="Whole blue swimming crab" loading="lazy">
+            <div class="product-body"><p class="product-type">CRAB</p><h3>Blue Crab</h3><p>Whole blue swimming crab</p>
+            <div class="product-bottom"><p><strong>Rs. 1,390</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Blue Crab to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="lobster" data-category="other" data-price="3500">
+            <img src="assets/lobster.jpg" width="443" height="444" alt="Whole spiny lobster" loading="lazy">
+            <div class="product-body"><p class="product-type">LOBSTER</p><h3>Spiny Lobster</h3><p>Whole spiny lobster</p>
+            <div class="product-bottom"><p><strong>Rs. 3,500</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Spiny Lobster to bag">+</button></div></div>
+          </article>
+          <article class="product" data-id="octopus" data-category="other" data-price="1850">
+            <img src="assets/octopus.jpg" width="444" height="444" alt="Raw octopus tentacles" loading="lazy">
+            <div class="product-body"><p class="product-type">OCTOPUS</p><h3>Octopus Tentacles</h3><p>Raw octopus tentacles</p>
+            <div class="product-bottom"><p><strong>Rs. 1,850</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Octopus Tentacles to bag">+</button></div></div>
+          </article>
+        </div>
+      </section>
+      <p id="empty-results" hidden>No seafood matches your search. Try a different name or category.</p>
+    </section>
+    <div class="featured" id="featured">
+      <div class="wrap featured-inner">
+        <section class="featured-group featured-hot" aria-labelledby="hot-title" data-featured="prawns surmai crab rohu" hidden>
+          <h2 id="hot-title">Hot Selling</h2>
+          <div class="carousel-controls">
+            <button type="button" data-slide="-1" aria-controls="hot-products" aria-label="Previous products">&lsaquo;</button>
+            <button type="button" data-slide="1" aria-controls="hot-products" aria-label="Next products">&rsaquo;</button>
+          </div>
+          <div class="products" id="hot-products" role="group" aria-labelledby="hot-title" tabindex="0"></div>
+        </section>
+        <section class="featured-group featured-best" aria-labelledby="best-title" data-featured="paplet peeled-prawns snapper lobster" hidden>
+          <h2 id="best-title">Best Sellers</h2>
+          <div class="carousel-controls">
+            <button type="button" data-slide="-1" aria-controls="best-products" aria-label="Previous products">&lsaquo;</button>
+            <button type="button" data-slide="1" aria-controls="best-products" aria-label="Next products">&rsaquo;</button>
+          </div>
+          <div class="products" id="best-products" role="group" aria-labelledby="best-title" tabindex="0"></div>
+        </section>
+      </div>
+    </div>
+    <section class="about" id="about">
+      <div class="wrap about-inner">
+        <img src="assets/hero.jpg" width="1672" height="941" alt="Fresh seafood with lemon and crushed ice" loading="lazy">
+        <div><h2>Made for Pakistani kitchens.</h2><p>From Paplet for a weekend fish fry to Surmai steaks for the grill, our Karachi-inspired counter brings familiar favourites together in one place.</p></div>
+      </div>
+    </section>
+    <section class="wrap kitchen" aria-labelledby="kitchen-title">
+      <h2 id="kitchen-title">What are you cooking?</h2>
+      <div class="kitchen-grid">
+        <article><h3>Karachi fish fry</h3><p>Pair whole Paplet with a spiced marinade, fresh lemon and green chutney.</p><a href="#shop" data-category-link="fish">Browse fish</a></article>
+        <article><h3>Prawn karahi</h3><p>Bring tiger prawns, tomatoes, ginger and green chillies together for a family dinner.</p><a href="#shop" data-category-link="prawns">Browse prawns</a></article>
+      </div>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-inner">
+        <h2 id="faq-title">Good to know</h2>
+        <div>
+          <details><summary>How is seafood priced?</summary><p>Sample prices are in Pakistani rupees per kilogram. Adjust the weight in your bag in 1 kg increments.</p></details>
+          <details><summary>Can I order online?</summary><p>Use the demo checkout to preview a Karachi delivery or pickup order. Live order processing will be available when the store launches.</p></details>
+          <details><summary>Can I search using local fish names?</summary><p>Yes. Try Paplet or Surmai, or search for English names such as pomfret or kingfish.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap newsletter-inner">
+        <div><h2 id="newsletter-title">Catch the next update</h2><p>Sign up for seasonal seafood, cooking ideas, and shop updates.</p></div>
+        <form id="newsletter-form" class="home-form">
+          <label for="newsletter-email">Email address</label>
+          <div class="newsletter-fields"><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button class="button button-light" type="submit">Sign up</button></div>
+          <p class="form-note">Preview signup. Your email stays on this device.</p>
+          <p class="form-status" id="newsletter-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="eyebrow">KARACHI, PAKISTAN</p><h2 id="contact-title">Contact Us</h2>
+          <p>Have a question about the catch, delivery, or pickup? Prepare an enquiry below.</p>
+          <address class="contact-details">
+            <div><strong>Email</strong><a href="mailto:hello@example.com">hello@example.com</a><small>Placeholder email</small></div>
+            <div><strong>Address</strong><span>Karachi, Sindh, Pakistan</span></div>
+          </address>
+          <div class="contact-actions"><a class="button button-outline" href="#faq">Read FAQs</a><a class="button button-outline" href="wholesale.html">Wholesale enquiries</a></div>
+        </div>
+        <form id="contact-form" class="home-form">
+          <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
+          <label>Message<textarea name="message" rows="4" maxlength="1500" required></textarea></label>
+          <p class="form-note">Prepare a copyable message. Sending is unavailable in this preview.</p>
+          <button class="button button-dark" type="submit">Prepare message</button>
+          <div id="contact-result" hidden>
+            <label>Message preview<textarea id="contact-summary" rows="5" readonly></textarea></label>
+            <button id="copy-contact" class="button button-outline" type="button">Copy message</button>
+          </div>
+          <p class="form-status" id="contact-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">Namak<span>&amp;</span>Tide<span class="brand-dot">.</span></a>
+        <p>Fish and seafood for Pakistani kitchens.</p>
+      </div>
+      <div class="footer-links">
+        <h2>Explore</h2>
+        <a href="shop.html">Shop seafood</a>
+        <a href="about.html">About Us</a>
+        <a href="wholesale.html">Wholesale Orders</a>
+      </div>
+      <div class="footer-links">
+        <h2>Get in touch</h2>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <p>Karachi, Sindh, Pakistan</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <small>&copy; Namak &amp; Tide</small>
+      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+  <p id="cart-status" class="sr-only" role="status"></p>
+  <dialog id="cart" aria-labelledby="bag-title">
+    <div class="cart-header">
+      <h2 id="bag-title">Your bag</h2>
+      <form method="dialog"><button class="close" aria-label="Close bag">×</button></form>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-summary" id="cart-summary" hidden><strong>Subtotal</strong><strong id="cart-total"></strong></div>
+    <p class="cart-note">Delivery is calculated at checkout.</p>
+    <button id="start-checkout" class="button button-dark" type="button" hidden>Go to checkout</button>
+    <form method="dialog"><button class="button button-outline">Continue shopping</button></form>
+  </dialog>
+  <dialog id="product-detail" aria-labelledby="detail-title">
+    <div class="cart-header"><h2 id="detail-title"></h2><form method="dialog"><button class="close" aria-label="Close product details">&times;</button></form></div>
+    <img id="detail-image" class="detail-image" alt="">
+    <p id="detail-description"></p>
+    <p id="detail-price"></p>
+    <form id="detail-form" class="detail-form">
+      <label>Weight (kg)<input id="detail-weight" type="number" min="1" max="99" value="1" required></label>
+      <button class="button button-dark" type="submit">Add to bag</button>
+    </form>
+  </dialog>
+  <dialog id="checkout" class="checkout" aria-labelledby="checkout-title">
+    <div class="cart-header"><h2 id="checkout-title">Checkout</h2><form method="dialog"><button class="close" aria-label="Close checkout">&times;</button></form></div>
+    <p class="checkout-note">Demo checkout. Use sample details. No order or payment is sent.</p>
+    <form id="checkout-form" class="checkout-grid">
+      <div class="checkout-fields">
+        <fieldset>
+          <legend>Contact details</legend>
+          <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Pakistani mobile number<input name="phone" type="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required maxlength="24" aria-describedby="phone-help"></label>
+          <p id="phone-help">Use a local 03XX or international +92 mobile number.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Fulfilment</legend>
+          <label>How would you like your order?
+            <select name="fulfilment"><option value="delivery">Karachi delivery</option><option value="pickup">Karachi pickup</option></select>
+          </label>
+          <fieldset id="address-fields">
+            <legend>Delivery address</legend>
+            <label>Street address<input name="address" autocomplete="street-address" required maxlength="200"></label>
+            <label>Area or neighbourhood<input name="area" autocomplete="address-level3" required maxlength="100"></label>
+          </fieldset>
+          <label>Order notes (optional)<textarea name="notes" rows="2" maxlength="300"></textarea></label>
+        </fieldset>
+      </div>
+      <aside class="order-summary" aria-labelledby="order-summary-title">
+        <h3 id="order-summary-title">Order summary</h3>
+        <ul id="checkout-items"></ul>
+        <dl id="checkout-totals"></dl>
+        <p id="payment-label"></p>
+        <button class="button button-dark" type="submit">Place demo order</button>
+        <button id="back-to-bag" class="button button-outline" type="button">Back to bag</button>
+      </aside>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="confirmation-title">
+    <div class="cart-header"><h2 id="confirmation-title">Demo order complete</h2><form method="dialog"><button class="close" aria-label="Close confirmation">&times;</button></form></div>
+    <p>Order reference <strong id="order-reference"></strong></p>
+    <p id="order-fulfilment"></p>
+    <ul id="receipt-items"></ul>
+    <dl id="receipt-totals"></dl>
+    <p class="checkout-note">This confirmation is for your preview. No order was sent.</p>
+    <form method="dialog"><button class="button button-dark">Continue shopping</button></form>
+  </dialog>
+</body>
+</html>

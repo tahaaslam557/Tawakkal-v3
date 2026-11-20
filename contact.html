@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get in touch about seafood, pickup or delivery.">
+  <title>Contact Us | Namak &amp; Tide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="market-bar"><span>SEAFOOD MARKET</span><span>KARACHI, PAKISTAN</span></div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Namak<span>&amp;</span>Tide<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="shop.html">Shop</a><a href="faq.html">FAQ</a><a href="contact.html" aria-current="page">Contact Us</a><a href="wholesale.html">Wholesale Orders</a></nav>
+      <a class="bag" href="shop.html#cart">Bag <span id="cart-count">0</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="eyebrow">KARACHI, PAKISTAN</p><h1 class="page-title" id="contact-title">Contact Us</h1>
+          <p>Have a question about the catch, delivery, or pickup? Prepare an enquiry below.</p>
+          <address class="contact-details">
+            <div><strong>Email</strong><a href="mailto:hello@example.com">hello@example.com</a><small>Placeholder email</small></div>
+            <div><strong>Address</strong><span>Karachi, Sindh, Pakistan</span></div>
+          </address>
+          <div class="contact-actions"><a class="button button-outline" href="faq.html">Read FAQs</a><a class="button button-outline" href="wholesale.html">Wholesale enquiries</a></div>
+        </div>
+        <form id="contact-form" class="home-form">
+          <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
+          <label>Message<textarea name="message" rows="4" maxlength="1500" required></textarea></label>
+          <p class="form-note">Prepare a copyable message. Sending is unavailable in this preview.</p>
+          <button class="button button-dark" type="submit">Prepare message</button>
+          <div id="contact-result" hidden>
+            <label>Message preview<textarea id="contact-summary" rows="5" readonly></textarea></label>
+            <button id="copy-contact" class="button button-outline" type="button">Copy message</button>
+          </div>
+          <p class="form-status" id="contact-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">Namak<span>&amp;</span>Tide<span class="brand-dot">.</span></a>
+        <p>Fish and seafood for Pakistani kitchens.</p>
+      </div>
+      <div class="footer-links">
+        <h2>Explore</h2>
+        <a href="shop.html">Shop seafood</a>
+        <a href="about.html">About Us</a>
+        <a href="wholesale.html">Wholesale Orders</a>
+      </div>
+      <div class="footer-links">
+        <h2>Get in touch</h2>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+        <p>Karachi, Sindh, Pakistan</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <small>&copy; Namak &amp; Tide</small>
+      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+</body>
+</html>
