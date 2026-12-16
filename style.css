@@ -82,8 +82,6 @@ dialog::backdrop { background: #020b0f99; }
 @media (max-width: 42rem) {
   .wrap { width: calc(100% - 2rem); }
   .market-bar { padding-inline: 1rem; }
-  .nav { flex-wrap: wrap; gap: .65rem; padding-block: .8rem; }
-  .nav nav { order: 3; width: 100%; }
   .shop-heading, .about-inner { flex-direction: column; align-items: start; }
   .products { gap: .65rem; }
   .product-body { padding: .7rem; }
@@ -138,7 +136,6 @@ h3, .product h3 { font-size: clamp(1.05rem, 2vw, 1.4rem); letter-spacing: .02em;
   h1 { font-size: clamp(2.8rem, 10vw, 4.2rem); }
   .about-inner, .faq-inner, .kitchen-grid { grid-template-columns: 1fr; }
   .category-grid { gap: .5rem; }
-  nav { flex-wrap: wrap; font-size: 1rem; }
 }
 @media (max-width: 24rem) {
   .category-grid { grid-template-columns: 1fr; }
@@ -267,7 +264,7 @@ html, dialog, .featured-group .products {
   }
 }
 
-nav { flex-wrap: wrap; justify-content: center; column-gap: clamp(.8rem, 2vw, 2rem); row-gap: .25rem; }
+nav { justify-content: center; column-gap: clamp(.8rem, 2vw, 2rem); row-gap: .25rem; }
 nav a { padding-block: .3rem; white-space: nowrap; }
 nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
 .contact { background: #e5f2de; padding-block: clamp(2.5rem, 5vw, 5rem); }
@@ -287,8 +284,6 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 #copy-enquiry { margin-top: .65rem; }
 #wholesale-status:empty { display: none; }
 @media (max-width: 48rem) {
-  .nav { flex-wrap: wrap; padding-block: .8rem; }
-  .nav nav { order: 3; width: 100%; justify-content: flex-start; }
   .contact-inner, .wholesale-layout { grid-template-columns: 1fr; }
 }
 
@@ -451,11 +446,25 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .site-header.scrolled .brand img { height: 3.1rem; }
 .site-header.measuring, .site-header.measuring * { transition: none !important; }
 main, section[id] { scroll-margin-top: var(--header-height, 5rem); }
-@media (max-width: 48rem) {
-  .site-header.scrolled .nav { gap: .1rem .65rem; padding-block: .35rem; }
-  .site-header.scrolled .brand img { height: 2.6rem; }
-  .site-header.scrolled nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .site-header.scrolled nav::-webkit-scrollbar { display: none; }
+.menu-toggle { display: none; }
+
+/* Below 960px: hamburger, logo and Bag only. The links live in a drop-down panel,
+   styled the same whether or not the header is scrolled. */
+@media (max-width: 959.98px) {
+  .menu-toggle { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid rgb(228 238 230 / 35%); border-radius: .45rem; background: transparent; color: #fff; }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 1.25rem; height: 2px; border-radius: 2px; background: currentColor; }
+  .menu-toggle span { position: relative; }
+  .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; transition: transform .2s ease; }
+  .menu-toggle span::before { transform: translateY(-6px); }
+  .menu-toggle span::after { transform: translateY(6px); }
+  .menu-toggle[aria-expanded="true"] span { background: transparent; }
+  .menu-toggle[aria-expanded="true"] span::before { background: #fff; transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span::after { background: #fff; transform: rotate(-45deg); }
+  .site-header #main-nav { position: absolute; top: 100%; right: 0; left: 0; display: grid; grid-template-columns: 1fr; gap: 0; max-height: calc(100dvh - var(--header-height, 5rem) - 2.5rem); overflow-y: auto; padding: .5rem 1rem 1rem; border-bottom: 3px solid var(--brand-green); background: var(--ink); box-shadow: 0 14px 24px rgb(4 17 22 / 30%); visibility: hidden; opacity: 0; transform: translateY(-.5rem); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  .site-header.menu-open #main-nav { visibility: visible; opacity: 1; transform: none; }
+  #main-nav a { padding-block: .75rem; border-bottom: 1px solid rgb(228 238 230 / 15%); }
+  #main-nav a:last-child { border-bottom: 0; }
+  .site-header.scrolled .brand img { height: 2.75rem; }
 }
 
 /* Add-to-bag feedback */
@@ -477,7 +486,7 @@ main, section[id] { scroll-margin-top: var(--header-height, 5rem); }
   .toast { animation: toast-in .3s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .nav, .brand img { transition: none; }
+  .site-header, .nav, .brand img, .site-header #main-nav, .menu-toggle span::before, .menu-toggle span::after { transition: none; }
 }
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(1rem); }

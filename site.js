@@ -123,6 +123,33 @@ if (siteHeader) {
 }
 
 
+// Hamburger menu, shown below 960px.
+const menuToggle = document.querySelector("#menu-toggle");
+if (siteHeader && menuToggle) {
+  const menu = document.querySelector("#main-nav");
+
+  function setMenu(open) {
+    siteHeader.classList.toggle("menu-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  menuToggle.addEventListener("click", () => setMenu(!siteHeader.classList.contains("menu-open")));
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("#main-nav a") || !event.target.closest("#main-nav, #menu-toggle")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !siteHeader.classList.contains("menu-open")) return;
+    setMenu(false);
+    menuToggle.focus();
+  });
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false);
+  });
+  matchMedia("(min-width: 960px)").addEventListener("change", () => setMenu(false));
+  window.addEventListener("pageshow", () => setMenu(false));
+}
+
+
 // Visual add-to-bag feedback. The bag itself is handled in shop.js.
 const bagButton = document.querySelector("#open-cart");
 if (bagButton) {
