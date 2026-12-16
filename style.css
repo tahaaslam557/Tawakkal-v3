@@ -362,7 +362,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 }
 .site-header { background: var(--ink); color: #fff; border-bottom: 3px solid var(--brand-green); }
 .brand { display: inline-flex; align-items: center; line-height: 0; }
-.brand img { display: block; width: auto; height: clamp(3.75rem, 7vw, 5rem); }
+.brand img { display: block; width: auto; height: 5.75rem; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--lime); }
 .bag { background: var(--brand-green); color: var(--ink); }
 .bag:hover { background: var(--lime); }
@@ -469,7 +469,7 @@ main, section[id] { scroll-margin-top: var(--header-height, 5rem); }
   .menu-locked { overflow: hidden; scrollbar-gutter: stable; }
   #main-nav a { padding-block: .75rem; border-bottom: 1px solid rgb(228 238 230 / 15%); }
   #main-nav a:last-child { border-bottom: 0; }
-  .site-header.scrolled .brand img { height: 2.75rem; }
+  .site-header.scrolled .brand img { height: 4.75rem; }
 }
 
 /* Add-to-bag feedback */
