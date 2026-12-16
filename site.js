@@ -80,3 +80,204 @@ if (bagBadge) {
   window.addEventListener("pageshow", updateBagCount);
   window.addEventListener("storage", updateBagCount);
 }
+
+
+// Sticky header: compact once the page is scrolled.
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) {
+  let fullHeight = 0;
+  let scrollThreshold = 80;
+
+  // Keep the space the header takes in the page constant, so shrinking it never moves the content.
+  function holdHeaderSpace() {
+    const gap = fullHeight - siteHeader.getBoundingClientRect().height;
+    siteHeader.style.marginBottom = siteHeader.classList.contains("scrolled") && gap > 0 ? gap + "px" : "";
+  }
+
+  function updateHeader() {
+    siteHeader.classList.toggle("scrolled", window.scrollY > scrollThreshold);
+    holdHeaderSpace();
+  }
+
+  function measureHeader() {
+    siteHeader.classList.add("measuring");
+    siteHeader.classList.add("scrolled");
+    const compactHeight = siteHeader.getBoundingClientRect().height;
+    siteHeader.classList.remove("scrolled");
+    fullHeight = siteHeader.getBoundingClientRect().height;
+    // Wait until the compact header covers the space left by the full one.
+    const topBar = document.querySelector(".market-bar");
+    scrollThreshold = Math.max(80, (topBar ? topBar.offsetHeight : 0) + fullHeight - compactHeight);
+    document.documentElement.style.setProperty("--header-height", compactHeight + "px");
+    updateHeader();
+    void siteHeader.offsetHeight;
+    siteHeader.classList.remove("measuring");
+  }
+
+  measureHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", measureHeader);
+  window.addEventListener("load", measureHeader);
+  document.fonts?.ready.then(measureHeader);
+  new ResizeObserver(holdHeaderSpace).observe(siteHeader);
+}
+
+
+// Visual add-to-bag feedback. The bag itself is handled in shop.js.
+const bagButton = document.querySelector("#open-cart");
+if (bagButton) {
+  const bagCount = bagButton.querySelector("#cart-count");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const addedTimers = new WeakMap();
+  const toastRegion = document.createElement("div");
+  toastRegion.className = "toast-region";
+  toastRegion.setAttribute("aria-live", "polite");
+  document.body.append(toastRegion);
+  let countBeforeClick = 0;
+  let inFlight = 0;
+  let toastTimer;
+
+  // #cart-count always holds the real total; data-shown delays the visible number until an image lands.
+  function showCount() {
+    if (inFlight) bagCount.dataset.shown = Math.max(0, Number(bagCount.textContent) - inFlight);
+    else delete bagCount.dataset.shown;
+  }
+
+  function bumpBag() {
+    showCount();
+    bagButton.animate([
+      { scale: 1, boxShadow: "0 0 0 0 rgb(127 208 75 / 90%)" },
+      { scale: 1.2, boxShadow: "0 0 0 6px rgb(127 208 75 / 55%)", offset: .4 },
+      { scale: .95, boxShadow: "0 0 14px 8px rgb(127 208 75 / 25%)", offset: .75 },
+      { scale: 1, boxShadow: "0 0 0 12px rgb(127 208 75 / 0%)" },
+    ], { duration: 400, easing: "ease-out" });
+    bagCount.animate([
+      { scale: .3, opacity: 0 },
+      { scale: 1.35, opacity: 1, offset: .6 },
+      { scale: 1, opacity: 1 },
+    ], { duration: 400, easing: "ease-out" });
+  }
+
+  function flyToBag(image) {
+    const from = image.getBoundingClientRect();
+    const to = bagButton.getBoundingClientRect();
+    const x = to.left + to.width / 2 - (from.left + from.width / 2);
+    const y = to.top + to.height / 2 - (from.top + from.height / 2);
+    const endScale = 30 / from.width;
+    const clone = image.cloneNode();
+    clone.className = "fly-image";
+    clone.alt = "";
+    clone.setAttribute("aria-hidden", "true");
+    Object.assign(clone.style, {
+      left: from.left + "px",
+      top: from.top + "px",
+      width: from.width + "px",
+      height: from.height + "px",
+    });
+    document.body.append(clone);
+
+    // Points along a quadratic curve that rises first, then swings across to the bag.
+    const steps = 24;
+    const frames = Array.from({ length: steps + 1 }, (_, step) => {
+      const t = step / steps;
+      const curveX = 2 * (1 - t) * t * x * .2 + t * t * x;
+      const curveY = 2 * (1 - t) * t * y + t * t * y;
+      return {
+        transform: `translate(${curveX}px, ${curveY}px) scale(${endScale + (1 - endScale) * (1 - t) ** 2})`,
+        opacity: 1 - .4 * t,
+      };
+    });
+    inFlight += 1;
+    showCount();
+    const land = () => {
+      clone.remove();
+      inFlight -= 1;
+      bumpBag();
+    };
+    clone.animate(frames, { duration: 700, easing: "ease-in-out", fill: "forwards" }).finished.then(land, land);
+  }
+
+  function markAdded(button, name) {
+    const previous = addedTimers.get(button);
+    if (previous) clearTimeout(previous.timer);
+    const label = previous ? previous.label : button.getAttribute("aria-label");
+    button.textContent = "✓";
+    button.classList.add("is-added");
+    button.setAttribute("aria-label", name + " added to bag");
+    addedTimers.set(button, {
+      label,
+      timer: setTimeout(() => {
+        button.textContent = "+";
+        button.classList.remove("is-added");
+        button.setAttribute("aria-label", label);
+        addedTimers.delete(button);
+      }, 1200),
+    });
+  }
+
+  function hideToast() {
+    const toast = toastRegion.firstElementChild;
+    if (!toast) return;
+    toast.classList.add("is-leaving");
+    toastTimer = setTimeout(() => toast.remove(), 250);
+  }
+
+  function scheduleToast() {
+    clearTimeout(toastTimer);
+    toastRegion.firstElementChild?.classList.remove("is-leaving");
+    toastTimer = setTimeout(hideToast, 2500);
+  }
+
+  function showToast(image, title, details) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    const thumbnail = document.createElement("img");
+    thumbnail.src = image.currentSrc || image.src;
+    thumbnail.alt = "";
+    const text = document.createElement("div");
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    const line = document.createElement("span");
+    line.textContent = details;
+    text.append(heading, line);
+    const view = document.createElement("button");
+    view.type = "button";
+    view.textContent = "View bag";
+    view.addEventListener("click", () => {
+      clearTimeout(toastTimer);
+      toast.remove();
+      bagButton.click();
+    });
+    toast.append(thumbnail, text, view);
+    toastRegion.replaceChildren(toast);
+    scheduleToast();
+  }
+
+  // Keep the toast open while someone is reaching for "View bag".
+  for (const type of ["pointerenter", "focusin"]) toastRegion.addEventListener(type, () => {
+    clearTimeout(toastTimer);
+    toastRegion.firstElementChild?.classList.remove("is-leaving");
+  });
+  for (const type of ["pointerleave", "focusout"]) toastRegion.addEventListener(type, scheduleToast);
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".product .add")) countBeforeClick = Number(bagCount.textContent);
+  }, true);
+
+  // Runs after shop.js has updated the bag, so the count shows whether the item was added.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".product .add");
+    if (!button) return;
+    const card = button.closest(".product");
+    const image = card.querySelector("img");
+    const name = card.querySelector("h3").textContent;
+    if (Number(bagCount.textContent) === countBeforeClick) {
+      showToast(image, name, "Maximum of 99 kg already in bag");
+      return;
+    }
+    markAdded(button, name);
+    showToast(image, name + " added to bag", "1 kg · " + card.querySelector(".product-bottom strong").textContent);
+    if (reducedMotion.matches) bumpBag();
+    else flyToBag(image);
+  });
+}
