@@ -26,23 +26,36 @@
   </header>
   <main id="main">
     <section class="hero">
-      <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true" data-src="hero.mp4"></video>
+      <picture class="hero-photo">
+        <source media="(max-width: 42rem)" srcset="assets/hero/hero-mobile.jpg" width="1080" height="1350">
+        <img src="assets/hero/hero.jpg" width="1920" height="1080" alt="Fresh silver pomfret and prawns with lemon on crushed ice" fetchpriority="high">
+      </picture>
+      <video id="hero-video" class="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-src="hero.mp4"></video>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">THE KARACHI SEAFOOD MARKET</p>
           <h1>Fresh from the <span>coast.</span></h1>
           <p>Fish and seafood for Pakistani kitchens.</p>
+          <div class="hero-usp"><span class="fresh-badge">Fresh Catch</span><span>90–95% of people have never tasted truly fresh seafood. We're here to change that.</span></div>
           <a class="button button-light" href="#shop">Shop the catch</a>
         </div>
       </div>
       <button type="button" id="video-toggle" class="video-toggle" hidden>Play video</button>
     </section>
+    <section class="usp-strip" aria-label="Why shop with Tawakkal">
+      <ul class="wrap">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg><span>Fresh Catch Daily</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg><span>Premium Quality</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Karachi Delivery &amp; Pickup</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Local Names: Paplet, Surmai &amp; more</span></li>
+      </ul>
+    </section>
     <section class="wrap categories" aria-labelledby="categories-title">
       <h2 id="categories-title">Shop by category</h2>
       <div class="category-grid">
-        <a href="#shop" data-category-link="fish"><img src="assets/paplet.jpg" alt="" loading="lazy"><span>Fish</span></a>
-        <a href="#shop" data-category-link="prawns"><img src="assets/prawns.jpg" alt="" loading="lazy"><span>Prawns</span></a>
-        <a href="#shop" data-category-link="other"><img src="assets/squid.jpg" alt="" loading="lazy"><span>Other seafood</span></a>
+        <a href="#shop" data-category-link="fish"><img src="assets/categories/fish.jpg" width="800" height="600" alt="Whole silver pomfret on ice" loading="lazy"><span>Fish</span></a>
+        <a href="#shop" data-category-link="prawns"><img src="assets/categories/prawns.jpg" width="800" height="600" alt="Raw tiger prawns on ice" loading="lazy"><span>Prawns</span></a>
+        <a href="#shop" data-category-link="other"><img src="assets/categories/other-seafood.jpg" width="800" height="600" alt="Whole raw squid on ice" loading="lazy"><span>Other seafood</span></a>
       </div>
     </section>
     <section id="shop" class="wrap shop" aria-labelledby="shop-title">
@@ -61,22 +74,22 @@
         <h3 id="catalogue-fish">Fish</h3>
         <div class="products">
           <article class="product" data-id="paplet" data-category="fish" data-price="2200">
-            <img src="assets/paplet.jpg" alt="Whole silver pomfret on ice" width="627" height="627">
+            <div class="product-media">            <img src="assets/products/paplet.jpg" alt="Whole silver pomfret on ice" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Silver Paplet</h3><p>Silver pomfret</p>
             <div class="product-bottom"><p><strong>Rs. 2,200</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Silver Paplet to bag">+</button></div></div>
           </article>
           <article class="product" data-id="surmai" data-category="fish" data-price="1650">
-            <img src="assets/surmai.jpg" alt="Raw kingfish steaks on ice" width="627" height="627">
+            <div class="product-media">            <img src="assets/products/surmai.jpg" alt="Raw kingfish steaks on ice" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">FISH STEAKS</p><h3>Surmai Steaks</h3><p>Kingfish steaks</p>
             <div class="product-bottom"><p><strong>Rs. 1,650</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Surmai Steaks to bag">+</button></div></div>
           </article>
           <article class="product" data-id="snapper" data-category="fish" data-price="1900">
-            <img src="assets/snapper.jpg" width="443" height="443" alt="Whole red snapper" loading="lazy">
+            <div class="product-media">            <img src="assets/products/snapper.jpg" width="800" height="800" alt="Whole red snapper" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Red Snapper</h3><p>Whole red snapper</p>
             <div class="product-bottom"><p><strong>Rs. 1,900</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Red Snapper to bag">+</button></div></div>
           </article>
           <article class="product" data-id="rohu" data-category="fish" data-price="980">
-            <img src="assets/rohu.jpg" width="444" height="443" alt="Whole freshwater carp" loading="lazy">
+            <div class="product-media">            <img src="assets/products/rohu.jpg" width="800" height="800" alt="Whole freshwater carp" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Rohu</h3><p>Whole freshwater carp</p>
             <div class="product-bottom"><p><strong>Rs. 980</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Rohu to bag">+</button></div></div>
           </article>
@@ -86,22 +99,22 @@
         <h3 id="catalogue-prawns">Prawns</h3>
         <div class="products">
           <article class="product" data-id="prawns" data-category="prawns" data-price="1850">
-            <img src="assets/prawns.jpg" alt="Raw tiger prawns on ice" width="627" height="627">
+            <div class="product-media">            <img src="assets/products/prawns.jpg" alt="Raw tiger prawns on ice" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">PRAWNS</p><h3>Tiger Prawns</h3><p>Large, shell-on prawns</p>
             <div class="product-bottom"><p><strong>Rs. 1,850</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Tiger Prawns to bag">+</button></div></div>
           </article>
           <article class="product" data-id="white-prawns" data-category="prawns" data-price="1450">
-            <img src="assets/white-prawns.jpg" width="443" height="443" alt="Medium shell-on prawns" loading="lazy">
+            <div class="product-media">            <img src="assets/products/white-prawns.jpg" width="800" height="800" alt="Medium shell-on prawns" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">PRAWNS</p><h3>White Prawns</h3><p>Medium shell-on prawns</p>
             <div class="product-bottom"><p><strong>Rs. 1,450</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of White Prawns to bag">+</button></div></div>
           </article>
           <article class="product" data-id="peeled-prawns" data-category="prawns" data-price="2100">
-            <img src="assets/peeled-prawns.jpg" width="444" height="443" alt="Raw prawns with shells removed" loading="lazy">
+            <div class="product-media">            <img src="assets/products/peeled-prawns.jpg" width="800" height="800" alt="Raw prawns with shells removed" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">PRAWNS</p><h3>Peeled Prawns</h3><p>Raw prawns with shells removed</p>
             <div class="product-bottom"><p><strong>Rs. 2,100</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Peeled Prawns to bag">+</button></div></div>
           </article>
           <article class="product" data-id="king-prawns" data-category="prawns" data-price="2450">
-            <img src="assets/king-prawns.jpg" width="443" height="444" alt="Extra-large shell-on prawns" loading="lazy">
+            <div class="product-media">            <img src="assets/products/king-prawns.jpg" width="800" height="800" alt="Extra-large shell-on prawns" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">PRAWNS</p><h3>King Prawns</h3><p>Extra-large shell-on prawns</p>
             <div class="product-bottom"><p><strong>Rs. 2,450</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of King Prawns to bag">+</button></div></div>
           </article>
@@ -111,22 +124,22 @@
         <h3 id="catalogue-other">Other seafood</h3>
         <div class="products">
           <article class="product" data-id="squid" data-category="other" data-price="1250">
-            <img src="assets/squid.jpg" alt="Whole raw squid on ice" width="627" height="627">
+            <div class="product-media">            <img src="assets/products/squid.jpg" alt="Whole raw squid on ice" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">SQUID</p><h3>Whole Squid</h3><p>Whole squid with tentacles</p>
             <div class="product-bottom"><p><strong>Rs. 1,250</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Whole Squid to bag">+</button></div></div>
           </article>
           <article class="product" data-id="crab" data-category="other" data-price="1390">
-            <img src="assets/crab.jpg" width="444" height="444" alt="Whole blue swimming crab" loading="lazy">
+            <div class="product-media">            <img src="assets/products/crab.jpg" width="800" height="800" alt="Whole blue swimming crab" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">CRAB</p><h3>Blue Crab</h3><p>Whole blue swimming crab</p>
             <div class="product-bottom"><p><strong>Rs. 1,390</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Blue Crab to bag">+</button></div></div>
           </article>
           <article class="product" data-id="lobster" data-category="other" data-price="3500">
-            <img src="assets/lobster.jpg" width="443" height="444" alt="Whole spiny lobster" loading="lazy">
+            <div class="product-media">            <img src="assets/products/lobster.jpg" width="800" height="800" alt="Whole spiny lobster" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">LOBSTER</p><h3>Spiny Lobster</h3><p>Whole spiny lobster</p>
             <div class="product-bottom"><p><strong>Rs. 3,500</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Spiny Lobster to bag">+</button></div></div>
           </article>
           <article class="product" data-id="octopus" data-category="other" data-price="1850">
-            <img src="assets/octopus.jpg" width="444" height="444" alt="Raw octopus tentacles" loading="lazy">
+            <div class="product-media">            <img src="assets/products/octopus.jpg" width="800" height="800" alt="Raw octopus tentacles" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">OCTOPUS</p><h3>Octopus Tentacles</h3><p>Raw octopus tentacles</p>
             <div class="product-bottom"><p><strong>Rs. 1,850</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Octopus Tentacles to bag">+</button></div></div>
           </article>
@@ -154,9 +167,18 @@
         </section>
       </div>
     </div>
+    <section class="wrap why" id="why" aria-labelledby="why-title">
+      <div class="why-copy">
+        <p class="eyebrow">FRESH CATCH</p>
+        <h2 id="why-title">Why Tawakkal</h2>
+        <p class="why-stat"><strong>90–95%</strong> <span>of people have never tasted truly fresh, high-quality seafood.</span></p>
+        <p>We're here to change that. We bring fresh catch from the coast to Karachi kitchens, carefully selected for quality. It is never old or frozen stock.</p>
+      </div>
+      <img src="assets/about/fresh-catch.jpg" width="1200" height="900" alt="Freshly caught prawns and fish on crushed ice" loading="lazy">
+    </section>
     <section class="about" id="about">
       <div class="wrap about-inner">
-        <img src="assets/hero.jpg" width="1672" height="941" alt="Fresh seafood with lemon and crushed ice" loading="lazy">
+        <img src="assets/about/counter.jpg" width="1600" height="900" alt="Fresh seafood with lemon and crushed ice" loading="lazy">
         <div><h2>Made for Pakistani kitchens.</h2><p>From Paplet for a weekend fish fry to Surmai steaks for the grill, our Karachi-inspired counter brings familiar favourites together in one place.</p></div>
       </div>
     </section>
