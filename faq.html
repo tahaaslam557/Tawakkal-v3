@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find answers about pricing, delivery and the demo checkout.">
+  <meta name="description" content="Find answers about pricing, delivery and ordering on WhatsApp.">
   <title>FAQ | Tawakkal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,55 +11,27 @@
   <link rel="icon" href="assets/Logo.jpeg" type="image/jpeg">
   <meta name="theme-color" content="#041116">
   <link rel="stylesheet" href="style.css">
+  <script src="layout.js"></script>
+  <script src="data.js" defer></script>
+  <script src="shop.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="market-bar"><span>SEAFOOD MARKET</span><span>KARACHI, PAKISTAN</span></div>
-  <header class="site-header">
-    <div class="wrap nav">
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
-      <a class="brand" href="index.html"><img src="assets/Logo.jpeg" alt="Tawakkal" width="640" height="640"></a>
-      <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="shop.html">Shop</a><a href="faq.html" aria-current="page">FAQ</a><a href="contact.html">Contact Us</a><a href="wholesale.html">Wholesale Orders</a></nav>
-      <a class="bag" href="shop.html#cart">Bag <span id="cart-count">0</span></a>
-    </div>
-  </header>
+  <script>renderHeader();</script>
   <main id="main">
-    <section class="wholesale-hero"><div class="wrap"><h1>FAQ</h1><p>Find answers about pricing, delivery and the demo checkout.</p></div></section>
+    <section class="wholesale-hero"><div class="wrap"><h1>FAQ</h1><p>Find answers about pricing, delivery and ordering on WhatsApp.</p></div></section>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-inner">
         <h2 id="faq-title">Good to know</h2>
         <div>
-          <details><summary>How is seafood priced?</summary><p>Sample prices are in Pakistani rupees per kilogram. Adjust the weight in your bag in 1 kg increments.</p></details>
-          <details><summary>Can I order online?</summary><p>Use the demo checkout to preview a Karachi delivery or pickup order. Live order processing will be available when the store launches.</p></details>
+          <details><summary>How is seafood priced?</summary><p>Prices are in Pakistani rupees per kilogram. Adjust the weight in your bag in 1 kg increments. Combo deals have one fixed price per bundle.</p></details>
+          <details><summary>Can I order online?</summary><p>Yes. Add seafood or combo deals to your bag, fill in your name and address, then confirm your order on WhatsApp. Delivery is free anywhere in Karachi and you pay cash on delivery.</p></details>
           <details><summary>Can I search using local fish names?</summary><p>Yes. Try Paplet or Surmai, or search for English names such as pomfret or kingfish.</p></details>
         </div>
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html"><img src="assets/Logo.jpeg" alt="Tawakkal" width="640" height="640"></a>
-        <p>Fish and seafood for Pakistani kitchens.</p>
-      </div>
-      <div class="footer-links">
-        <h2>Explore</h2>
-        <a href="shop.html">Shop seafood</a>
-        <a href="about.html">About Us</a>
-        <a href="wholesale.html">Wholesale Orders</a>
-      </div>
-      <div class="footer-links">
-        <h2>Get in touch</h2>
-        <a href="contact.html">Contact Us</a>
-        <a href="faq.html">FAQ</a>
-        <p>Karachi, Sindh, Pakistan</p>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <small>&copy; Tawakkal</small>
-      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
-    </div>
-  </footer>
+  <script>renderFooter();</script>
 </body>
 </html>

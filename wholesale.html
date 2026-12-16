@@ -11,20 +11,15 @@
   <link rel="icon" href="assets/Logo.jpeg" type="image/jpeg">
   <meta name="theme-color" content="#041116">
   <link rel="stylesheet" href="style.css">
-  <script src="wholesale.js" defer></script>
+  <script src="layout.js"></script>
+  <script src="data.js" defer></script>
+  <script src="shop.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="wholesale.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="market-bar"><span>SEAFOOD MARKET</span><span>KARACHI, PAKISTAN</span></div>
-  <header class="site-header">
-    <div class="wrap nav">
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
-      <a class="brand" href="index.html"><img src="assets/Logo.jpeg" alt="Tawakkal" width="640" height="640"></a>
-      <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="shop.html">Shop</a><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a><a href="wholesale.html" aria-current="page">Wholesale Orders</a></nav>
-      <a class="bag" href="shop.html#cart">Bag <span id="cart-count">0</span></a>
-    </div>
-  </header>
+  <script>renderHeader();</script>
   <main id="main">
     <section class="wholesale-hero"><div class="wrap">
       <p class="eyebrow">FOR RESTAURANTS, CATERERS &amp; RETAILERS</p>
@@ -35,7 +30,7 @@
       <div>
         <h2 id="wholesale-title">Prepare a bulk order enquiry</h2>
         <p>Include your preferred seafood, cut, and delivery or pickup date.</p>
-        <p>This preview creates a request you can copy. It does not send the enquiry.</p>
+        <p>This form creates a request you can copy. It does not send the enquiry.</p>
       </div>
       <form id="wholesale-form" class="wholesale-form">
         <label>Business name<input name="business" autocomplete="organization" maxlength="100" required></label>
@@ -54,29 +49,6 @@
       </form>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html"><img src="assets/Logo.jpeg" alt="Tawakkal" width="640" height="640"></a>
-        <p>Fish and seafood for Pakistani kitchens.</p>
-      </div>
-      <div class="footer-links">
-        <h2>Explore</h2>
-        <a href="shop.html">Shop seafood</a>
-        <a href="about.html">About Us</a>
-        <a href="wholesale.html">Wholesale Orders</a>
-      </div>
-      <div class="footer-links">
-        <h2>Get in touch</h2>
-        <a href="contact.html">Contact Us</a>
-        <a href="faq.html">FAQ</a>
-        <p>Karachi, Sindh, Pakistan</p>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <small>&copy; Tawakkal</small>
-      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
-    </div>
-  </footer>
+  <script>renderFooter();</script>
 </body>
 </html>

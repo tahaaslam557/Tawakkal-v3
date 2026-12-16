@@ -42,6 +42,19 @@ Each photo appears on the product card (Home and Shop) and in the product detail
 | `assets/products/lobster.jpg` | Spiny Lobster | 1000 × 1000 | 1:1 |
 | `assets/products/octopus.jpg` | Octopus Tentacles | 1000 × 1000 | 1:1 |
 
+## Combo deals
+
+The deal photo appears on the deal card (Home and Combo Deals), in the deal pop-up and in the bag. **The current deal photos are temporary**, made from the product photos above.
+
+| File | Deal | Recommended size | Ratio |
+| --- | --- | --- | --- |
+| `assets/deals/deal-1.jpg` | Deal No. 1, Royal Pomfret Feast | 1200 × 900 | 4:3 |
+| `assets/deals/deal-2.jpg` | Deal No. 2, Surmai & Prawn Classic | 1200 × 900 | 4:3 |
+| `assets/deals/deal-3.jpg` | Deal No. 3, Double Prawns & Finger | 1200 × 900 | 4:3 |
+| `assets/deals/boneless-finger.jpg` | Small "Boneless Finger" picture on all three deals (currently a drawing) | 800 × 800 | 1:1 |
+
+The other small pictures on the deal cards reuse the Silver Paplet, Surmai Steaks and Tiger Prawns product photos.
+
 ## About and shop photos
 
 | File | Where it appears | Recommended size | Ratio |

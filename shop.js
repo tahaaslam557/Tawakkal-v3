@@ -1,25 +1,84 @@
 "use strict";
 
-const cards = [...document.querySelectorAll(".product")];
-const products = new Map(cards.map((card) => [card.dataset.id, {
-  name: card.querySelector("h3").textContent,
-  price: Number(card.dataset.price),
-  englishName: card.dataset.englishName,
-  image: card.querySelector("img").getAttribute("src"),
-}]));
-const catalogueGroups = [...document.querySelectorAll("[data-catalogue-group]")];
-const cardsById = new Map(cards.map((card) => [card.dataset.id, card]));
+const WHATSAPP_NUMBER = "923XXXXXXXXX"; // TODO: client's WhatsApp number, format 92XXXXXXXXXX, no + or spaces
+const WHATSAPP_GREETING = "Assalam-o-Alaikum Tawakkal! I would like to ask about your fresh seafood and combo deals.";
 
-for (const section of document.querySelectorAll("[data-featured]")) {
-  const grid = section.querySelector(".products");
-  for (const id of section.dataset.featured.split(/\s+/)) {
-    const card = cardsById.get(id);
-    if (card) grid.append(card.cloneNode(true));
-  }
-  section.hidden = !grid.childElementCount;
+if (!/^92\d{10}$/.test(WHATSAPP_NUMBER)) {
+  console.warn("WHATSAPP_NUMBER in shop.js is not set to a real number, so WhatsApp links will not reach the shop.");
 }
 
-const shoppingCards = document.querySelectorAll(".product");
+// The catalogue lives in data.js. Everything here looks items up by id.
+const products = new Map(CATALOGUE.map((item) => [item.id, item.type === "deal" ? {
+  ...item,
+  shortName: "Deal No. " + item.number,
+  name: "Deal No. " + item.number + " – " + item.title,
+  contents: item.items.map(({ quantity, name }) => quantity + " " + name).join(", "),
+} : item]));
+const money = new Intl.NumberFormat("en-PK");
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
+}
+
+function productCard(product) {
+  const name = escapeHtml(product.name);
+  return `<article class="product" data-id="${product.id}" data-category="${product.category}">
+    <div class="product-media"><img src="${product.image}" alt="${escapeHtml(product.alt)}" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
+    <div class="product-body"><p class="product-type">${escapeHtml(product.label)}</p><h3><button type="button" class="product-link">${name}</button></h3><p>${escapeHtml(product.description)}</p>
+    <div class="product-bottom"><p><strong>${formatPrice(product.price)}</strong> / kg</p><button type="button" class="add" data-add aria-label="Add 1 kg of ${name} to bag">+</button></div></div>
+  </article>`;
+}
+
+function dealItems(deal) {
+  return deal.items.map((item) => (
+    `<li><span><strong>${escapeHtml(item.quantity + " " + item.name)}</strong> (${escapeHtml(item.note)})</span></li>`
+  )).join("");
+}
+
+function dealPrice(deal) {
+  return `<strong>${formatPrice(deal.price)}</strong>`
+    + (deal.oldPrice ? ` <s><span class="sr-only">Was </span>${formatPrice(deal.oldPrice)}</s>` : "")
+    + (deal.priceTag ? ` <span class="price-tag">${escapeHtml(deal.priceTag)}</span>` : "");
+}
+
+function dealCard(deal, large) {
+  const thumbnails = deal.items.map((item) => `<img src="${item.image}" alt="" width="80" height="80" loading="lazy">`).join("");
+  return `<article class="deal${deal.featured ? " deal-featured" : ""}" data-id="${deal.id}">
+    ${deal.featured ? '<p class="deal-ribbon"><span aria-hidden="true">★</span> MOST POPULAR <span aria-hidden="true">★</span></p>' : ""}
+    <div class="deal-media">
+      <img class="deal-photo" src="${deal.image}" alt="${escapeHtml(deal.alt)}" width="1200" height="900" loading="lazy">
+      <span class="deal-number">DEAL NO. ${deal.number}</span>
+      ${deal.badge ? `<span class="deal-badge">${escapeHtml(deal.badge)}</span>` : ""}
+      <div class="deal-thumbnails">${thumbnails}</div>
+      <span class="deal-delivery">Free Karachi Delivery</span>
+    </div>
+    <div class="deal-body">
+      <h3><button type="button" class="product-link">${escapeHtml(deal.title)}</button></h3>
+      ${large ? `<p class="deal-audience">${escapeHtml(deal.audience)}</p>` : ""}
+      <p class="deal-bundle">${escapeHtml(deal.bundle)}</p>
+      <p class="deal-price">${dealPrice(deal)}</p>
+      <ul class="checklist">${dealItems(deal)}</ul>
+      <button type="button" class="button button-dark deal-add" data-add>+ Add Deal No. ${deal.number} to Bag</button>
+    </div>
+  </article>`;
+}
+
+for (const grid of document.querySelectorAll("[data-products]")) {
+  grid.innerHTML = [...products.values()].filter((item) => item.category === grid.dataset.products).map(productCard).join("");
+}
+for (const grid of document.querySelectorAll("[data-deals]")) {
+  const large = grid.dataset.deals === "large";
+  grid.innerHTML = [...products.values()].filter((item) => item.type === "deal").map((deal) => dealCard(deal, large)).join("");
+}
+const cards = [...document.querySelectorAll("[data-products] .product")];
+const catalogueGroups = [...document.querySelectorAll("[data-catalogue-group]")];
+
+for (const section of document.querySelectorAll("[data-featured]")) {
+  const featured = section.dataset.featured.split(/\s+/).filter((id) => products.has(id));
+  section.querySelector(".products").innerHTML = featured.map((id) => productCard(products.get(id))).join("");
+  section.hidden = !featured.length;
+}
+
 const filters = [...document.querySelectorAll("[data-filter]")];
 const search = document.querySelector("#search");
 const results = document.querySelector("#results");
@@ -28,15 +87,13 @@ const cart = document.querySelector("#cart");
 const cartItems = document.querySelector("#cart-items");
 const cartCount = document.querySelector("#cart-count");
 const cartStatus = document.querySelector("#cart-status");
-const cartSummary = document.querySelector("#cart-summary");
-const cartTotal = document.querySelector("#cart-total");
-const startCheckout = document.querySelector("#start-checkout");
-const cartFooter = document.querySelector("#cart-footer");
+const cartBody = document.querySelector("#cart-body");
+const orderForm = document.querySelector("#order-form");
+const orderSuccess = document.querySelector("#order-success");
 const cartEmpty = document.querySelector("#cart-empty");
 const cartNotice = document.querySelector("#cart-notice");
 const cartThumbnails = new Map();
 const storageKey = "namak-and-tide-bag";
-const money = new Intl.NumberFormat("en-PK");
 let category = "all";
 const bag = loadBag();
 
@@ -44,10 +101,8 @@ function loadBag() {
   const saved = new Map();
   try {
     const data = JSON.parse(localStorage.getItem(storageKey)) || {};
-    for (const id of products.keys()) {
-      if (Number.isSafeInteger(data[id]) && data[id] > 0 && data[id] <= 99) {
-        saved.set(id, data[id]);
-      }
+    for (const [id, quantity] of Object.entries(data)) {
+      if (products.has(id) && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99) saved.set(id, quantity);
     }
   } catch {
     // Keep the bag usable if storage is unavailable.
@@ -71,13 +126,18 @@ function filterProducts() {
   results.textContent = count === 1 ? "1 product found" : count + " products found";
 }
 
+function formatQuantity(product, quantity) {
+  if (product.type === "deal") return quantity + (quantity === 1 ? " deal" : " deals");
+  return quantity + " kg";
+}
+
 function quantityButton(id, product, delta, disabled) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.id = id;
   button.dataset.delta = delta;
   button.textContent = delta > 0 ? "+" : "−";
-  button.setAttribute("aria-label", (delta > 0 ? "Add" : "Remove") + " 1 kg of " + product.name);
+  button.setAttribute("aria-label", (delta > 0 ? "Add" : "Remove") + " " + (product.type === "deal" ? "one " : "1 kg of ") + product.name);
   button.disabled = disabled;
   return button;
 }
@@ -104,13 +164,13 @@ function removeButton(id, product) {
 function renderBag() {
   const focused = cartItems.contains(document.activeElement) ? document.activeElement.dataset : {};
   let focusTarget;
-  let weight = 0;
+  let count = 0;
   let subtotal = 0;
   cartItems.replaceChildren();
 
   for (const [id, quantity] of bag) {
     const product = products.get(id);
-    weight += quantity;
+    count += quantity;
     subtotal += product.price * quantity;
 
     const row = document.createElement("div");
@@ -123,14 +183,14 @@ function renderBag() {
     const info = document.createElement("div");
     info.className = "cart-info";
     info.append(title);
-    if (product.englishName) {
-      const englishName = document.createElement("small");
-      englishName.textContent = product.englishName;
-      info.append(englishName);
+    if (product.contents || product.englishName) {
+      const subtitle = document.createElement("small");
+      subtitle.textContent = product.contents || product.englishName;
+      info.append(subtitle);
     }
     const unitPrice = document.createElement("p");
     unitPrice.className = "cart-unit-price";
-    unitPrice.textContent = formatPrice(product.price) + " / kg";
+    unitPrice.textContent = formatPrice(product.price) + (product.type === "deal" ? " / deal" : " / kg");
     const linePrice = document.createElement("p");
     linePrice.className = "cart-line-price";
     linePrice.textContent = formatPrice(product.price * quantity);
@@ -140,7 +200,7 @@ function renderBag() {
     const minus = quantityButton(id, product, -1, false);
     const plus = quantityButton(id, product, 1, quantity === 99);
     const amount = document.createElement("span");
-    amount.textContent = quantity + " kg";
+    amount.textContent = formatQuantity(product, quantity);
     controls.append(minus, amount, plus);
     row.append(cartThumbnails.get(id), info, controls, removeButton(id, product));
     cartItems.append(row);
@@ -149,13 +209,12 @@ function renderBag() {
     }
   }
 
-  cartCount.textContent = weight;
-  cartSummary.hidden = weight === 0;
-  startCheckout.hidden = weight === 0;
-  cartFooter.hidden = weight === 0;
-  cartEmpty.hidden = weight !== 0;
+  cartCount.textContent = count;
+  orderForm.hidden = count === 0;
+  cartEmpty.hidden = count !== 0;
   cart.classList.remove("is-removing");
-  cartTotal.textContent = "Rs. " + money.format(subtotal);
+  document.querySelector("#cart-subtotal").textContent = formatPrice(subtotal);
+  document.querySelector("#cart-total").textContent = formatPrice(subtotal);
   if (focused.id) (focusTarget || cartItems.querySelector("button") || cart.querySelector(".close")).focus();
 }
 
@@ -179,7 +238,7 @@ function changeQuantity(id, amount) {
 
   saveBag();
   renderBag();
-  cartStatus.textContent = products.get(id).name + " in bag: " + quantity + " kg.";
+  cartStatus.textContent = products.get(id).name + " in bag: " + formatQuantity(products.get(id), quantity) + ".";
 }
 
 let noticeTimer;
@@ -218,7 +277,7 @@ function removeFromBag(id) {
     for (const [key, value] of entries) bag.set(key, value);
     saveBag();
     renderBag();
-    cartStatus.textContent = products.get(id).name + " in bag: " + bag.get(id) + " kg.";
+    cartStatus.textContent = products.get(id).name + " in bag: " + formatQuantity(products.get(id), bag.get(id)) + ".";
     cartItems.querySelector('[data-row="' + id + '"] .cart-remove').focus();
     clearNotice();
   });
@@ -253,19 +312,22 @@ for (const type of ["pointerenter", "focusin"]) {
 for (const type of ["pointerleave", "focusout"]) cartNotice.addEventListener(type, scheduleNotice);
 document.querySelector("#cart-shop").addEventListener("click", () => cart.close());
 
-for (const filter of filters) {
-  filter.addEventListener("click", () => {
-    category = filter.dataset.filter;
-    filters.forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
-    filterProducts();
-  });
+if (search) {
+  for (const filter of filters) {
+    filter.addEventListener("click", () => {
+      category = filter.dataset.filter;
+      filters.forEach((button) => button.setAttribute("aria-pressed", String(button === filter)));
+      filterProducts();
+    });
+  }
+  search.addEventListener("input", filterProducts);
+  const requestedCategory = new URLSearchParams(location.search).get("category");
+  filters.find((button) => button.dataset.filter === requestedCategory)?.click();
+  filterProducts();
 }
-search.addEventListener("input", filterProducts);
-const requestedCategory = new URLSearchParams(location.search).get("category");
-filters.find((button) => button.dataset.filter === requestedCategory)?.click();
 
-for (const card of shoppingCards) {
-  card.querySelector(".add").addEventListener("click", () => changeQuantity(card.dataset.id, 1));
+for (const button of document.querySelectorAll("[data-add]")) {
+  button.addEventListener("click", () => changeQuantity(button.closest("[data-id]").dataset.id, 1));
 }
 document.querySelector("#open-cart").addEventListener("click", () => cart.showModal());
 cartItems.addEventListener("click", (event) => {
@@ -276,8 +338,21 @@ cartItems.addEventListener("click", (event) => {
   if ("remove" in button.dataset || bag.get(id) + delta < 1) removeFromBag(id);
   else changeQuantity(id, delta);
 });
-filterProducts();
 renderBag();
+
+// Pick up changes made in another tab, or on another page before using the Back button.
+function reloadBag() {
+  const saved = loadBag();
+  bag.clear();
+  for (const [id, quantity] of saved) bag.set(id, quantity);
+  renderBag();
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === storageKey || event.key === null) reloadBag();
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) reloadBag();
+});
 
 for (const link of document.querySelectorAll("[data-category-link]")) {
   link.addEventListener("click", () => {
@@ -314,31 +389,29 @@ if (heroVideo) {
 
 const detail = document.querySelector("#product-detail");
 const detailForm = document.querySelector("#detail-form");
-const detailWeight = document.querySelector("#detail-weight");
+const detailQuantity = document.querySelector("#detail-quantity");
 let selectedProduct;
 
 function openDetail(card) {
   selectedProduct = card.dataset.id;
   const product = products.get(selectedProduct);
+  const isDeal = product.type === "deal";
   const image = document.querySelector("#detail-image");
-  const source = card.querySelector("img");
-  image.src = source.src;
-  image.alt = source.alt;
+  image.src = product.image;
+  image.alt = product.alt;
   document.querySelector("#detail-title").textContent = product.name;
-  document.querySelector("#detail-description").textContent = card.querySelector("h3").nextElementSibling.textContent;
-  document.querySelector("#detail-price").textContent = formatPrice(product.price) + " / kg";
+  document.querySelector("#detail-description").textContent = isDeal ? product.bundle + " · Free Karachi delivery" : product.description;
+  const items = document.querySelector("#detail-items");
+  items.hidden = !isDeal;
+  items.innerHTML = isDeal ? dealItems(product) : "";
+  document.querySelector("#detail-price").innerHTML = isDeal ? dealPrice(product) : formatPrice(product.price) + " / kg";
+  document.querySelector("#detail-unit").textContent = isDeal ? "Bundles" : "Weight (kg)";
   detailForm.reset();
   detail.showModal();
 }
 
-for (const card of shoppingCards) {
-  const heading = card.querySelector("h3");
-  const trigger = document.createElement("button");
-  trigger.type = "button";
-  trigger.className = "product-link";
-  trigger.textContent = heading.textContent;
-  heading.replaceChildren(trigger);
-  trigger.addEventListener("click", () => openDetail(card));
+for (const trigger of document.querySelectorAll(".product-link")) {
+  trigger.addEventListener("click", () => openDetail(trigger.closest("[data-id]")));
 }
 
 // Clicking anywhere else on a card opens the same popup. The name button stays the keyboard control.
@@ -350,7 +423,7 @@ document.addEventListener("touchstart", () => {}, { passive: true }); // Lets iO
 document.addEventListener("click", (event) => {
   const start = pressStart;
   pressStart = null;
-  const card = event.target.closest(".product");
+  const card = event.target.closest(".product, .deal");
   if (!card || event.target.closest("button, a, input, select, textarea, label")) return;
   if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
   const selection = getSelection();
@@ -360,102 +433,210 @@ document.addEventListener("click", (event) => {
 
 detailForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  changeQuantity(selectedProduct, detailWeight.valueAsNumber);
+  changeQuantity(selectedProduct, detailQuantity.valueAsNumber);
   detail.close();
   cart.showModal();
 });
 
-const checkout = document.querySelector("#checkout");
-const checkoutForm = document.querySelector("#checkout-form");
-const addressFields = document.querySelector("#address-fields");
-const confirmation = document.querySelector("#confirmation");
-const phone = checkoutForm.elements.phone;
+// WhatsApp orders
+const customerKey = "tawakkal-customer";
+const rememberedFields = ["name", "phone", "area", "address"];
 
-function orderSummary() {
-  const pickup = checkoutForm.elements.fulfilment.value === "pickup";
-  const items = [...bag].map(([id, weight]) => ({
-    id,
-    name: products.get(id).name,
-    weight,
-    total: products.get(id).price * weight,
-  }));
-  const subtotal = items.reduce((sum, item) => sum + item.total, 0);
-  const delivery = pickup ? 0 : 250;
-  const payment = pickup ? "Cash at pickup" : "Cash on delivery";
-  return { pickup, items, subtotal, delivery, payment };
+function whatsappLink(text) {
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 }
 
-function renderSummary(order, items, totals) {
-  items.replaceChildren(...order.items.map((item) => {
-    const line = document.createElement("li");
-    const text = document.createElement("span");
-    text.textContent = item.name + " × " + item.weight + " kg · " + formatPrice(item.total).replace(" ", "\u00a0");
-    line.append(productThumbnail(item.id, ""), text);
-    return line;
-  }));
-  totals.replaceChildren();
-  for (const [label, amount] of [
-    ["Subtotal", order.subtotal],
-    [order.pickup ? "Pickup" : "Delivery", order.delivery],
-    ["Total", order.subtotal + order.delivery],
-  ]) {
-    const term = document.createElement("dt");
-    const value = document.createElement("dd");
-    term.textContent = label;
-    value.textContent = formatPrice(amount);
-    totals.append(term, value);
+function fieldValue(name) {
+  return orderForm.elements[name].value.trim().replace(/\s+/g, " ");
+}
+
+function phoneNumber() {
+  return fieldValue("phone").replace(/[\s()-]/g, "");
+}
+
+const orderChecks = {
+  name: () => (fieldValue("name") ? "" : "Please enter your name."),
+  phone: () => {
+    if (!phoneNumber()) return "Please enter your phone number.";
+    return /^(?:0|\+92)3\d{9}$/.test(phoneNumber()) ? "" : "Enter a mobile number like 03XXXXXXXXX or +923XXXXXXXXX.";
+  },
+  area: () => (fieldValue("area") ? "" : "Please select your area."),
+  address: () => (fieldValue("address") ? "" : "Please enter your full address."),
+};
+
+function showFieldError(name, message) {
+  const field = orderForm.elements[name];
+  if (message) field.setAttribute("aria-invalid", "true");
+  else field.removeAttribute("aria-invalid");
+  document.querySelector("#order-" + name + "-error").textContent = message;
+}
+
+function orderIsReady() {
+  if (!bag.size) {
+    showToast(null, "Your bag is empty", "Add some seafood or a deal first");
+    return false;
+  }
+  const invalid = Object.keys(orderChecks).filter((name) => {
+    const message = orderChecks[name]();
+    showFieldError(name, message);
+    return message;
+  });
+  if (invalid.length) orderForm.elements[invalid[0]].focus();
+  return !invalid.length;
+}
+
+function orderLines() {
+  return [...bag].map(([id, quantity]) => {
+    const product = products.get(id);
+    const total = product.price * quantity;
+    const text = product.type === "deal"
+      ? product.name + " × " + quantity
+      : product.name + " – " + quantity + " kg × " + formatPrice(product.price);
+    return { text: text + " = " + formatPrice(total), total };
+  });
+}
+
+function orderMessage() {
+  const lines = orderLines();
+  const total = formatPrice(lines.reduce((sum, line) => sum + line.total, 0));
+  const divider = "----------------------------------";
+  return [
+    "*NEW ORDER — TAWAKKAL SEAFOOD (KARACHI)* 🐟",
+    divider,
+    "*Customer:* " + fieldValue("name"),
+    "*Phone:* " + phoneNumber(),
+    "*Area:* " + fieldValue("area"),
+    "*Address:* " + fieldValue("address"),
+    "*Delivery Time:* " + fieldValue("time"),
+    "",
+    "*Order Items:*",
+    ...lines.map((line, index) => (index + 1) + ". " + line.text),
+    "",
+    "*Subtotal:* " + total,
+    "*Delivery:* FREE (All Karachi)",
+    "*Total Payable:* " + total,
+    "*Payment:* Cash on Delivery",
+    "*Notes:* " + (fieldValue("notes") || "-"),
+    divider,
+    "Please confirm my order!",
+  ].join("\n");
+}
+
+function showSuccess(visible) {
+  cartBody.hidden = visible;
+  orderSuccess.hidden = !visible;
+  if (!visible) return;
+  clearNotice();
+  cart.querySelector(".toast")?.remove();
+}
+
+function saveCustomer() {
+  try {
+    localStorage.setItem(customerKey, JSON.stringify(Object.fromEntries(
+      rememberedFields.map((name) => [name, orderForm.elements[name].value]),
+    )));
+  } catch {
+    // Ordering still works without remembered details.
   }
 }
 
-function renderCheckout() {
-  const order = orderSummary();
-  addressFields.disabled = order.pickup;
-  addressFields.hidden = order.pickup;
-  document.querySelector("#payment-label").textContent = order.payment;
-  renderSummary(order, document.querySelector("#checkout-items"), document.querySelector("#checkout-totals"));
+try {
+  const customer = JSON.parse(localStorage.getItem(customerKey)) || {};
+  for (const name of rememberedFields) {
+    if (typeof customer[name] === "string") orderForm.elements[name].value = customer[name];
+  }
+} catch {
+  // Start with an empty form.
 }
 
-startCheckout.addEventListener("click", () => {
-  if (!bag.size) return;
-  renderCheckout();
-  cart.close();
-  checkout.showModal();
+orderForm.addEventListener("input", (event) => {
+  if (event.target.name in orderChecks) showFieldError(event.target.name, "");
 });
-document.querySelector("#back-to-bag").addEventListener("click", () => {
-  checkout.close();
-  cart.showModal();
-});
-checkoutForm.elements.fulfilment.addEventListener("change", renderCheckout);
+orderForm.addEventListener("change", saveCustomer);
 
-for (const field of [checkoutForm.elements.name, phone, checkoutForm.elements.address, checkoutForm.elements.area]) {
-  field.addEventListener("input", () => field.setCustomValidity(""));
-}
-
-checkoutForm.addEventListener("submit", (event) => {
+orderForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!bag.size) return;
+  if (!orderIsReady()) return;
+  saveCustomer();
+  window.open(whatsappLink(orderMessage()), "_blank", "noopener,noreferrer");
 
-  const order = orderSummary();
-  const requiredFields = [checkoutForm.elements.name];
-  if (!order.pickup) requiredFields.push(checkoutForm.elements.address, checkoutForm.elements.area);
-  for (const field of requiredFields) {
-    field.setCustomValidity(field.value.trim() ? "" : "Enter a value for this field.");
+  document.querySelector("#success-items").replaceChildren(...orderLines().map((line) => {
+    const item = document.createElement("li");
+    item.textContent = line.text;
+    return item;
+  }));
+  document.querySelector("#success-total").textContent = document.querySelector("#cart-total").textContent;
+  showSuccess(true);
+  document.querySelector("#order-success-title").focus();
+});
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Must sit inside the open dialog: the rest of the page cannot take focus.
+    const area = document.createElement("textarea");
+    area.className = "sr-only";
+    area.value = text;
+    cart.append(area);
+    area.select();
+    const copied = document.execCommand("copy");
+    area.remove();
+    return copied;
   }
-  const number = phone.value.trim().replace(/[\s()-]/g, "");
-  phone.setCustomValidity(/^(?:0|\+92)3\d{9}$/.test(number) ? "" : "Enter a Pakistani mobile number.");
-  if (!checkoutForm.reportValidity()) return;
+}
 
-  document.querySelector("#order-reference").textContent = "NT-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), (byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
-  document.querySelector("#order-fulfilment").textContent = (order.pickup ? "Karachi pickup" : "Karachi delivery") + " · " + order.payment;
-  renderSummary(order, document.querySelector("#receipt-items"), document.querySelector("#receipt-totals"));
-  checkoutForm.reset();
+const copyOrder = document.querySelector("#copy-order");
+copyOrder.addEventListener("click", async () => {
+  if (!orderIsReady()) return;
+  const copied = await copyText(orderMessage());
+  copyOrder.focus();
+  showToast(null, copied ? "Order details copied" : "Could not copy the order details");
+});
+
+document.querySelector("#continue-shopping").addEventListener("click", () => cart.close());
+document.querySelector("#back-to-bag").addEventListener("click", () => {
+  showSuccess(false);
+  cart.querySelector(".close").focus();
+});
+document.querySelector("#clear-bag").addEventListener("click", () => {
   bag.clear();
   saveBag();
   renderBag();
-  checkout.close();
-  confirmation.showModal();
+  orderForm.elements.notes.value = "";
+  orderForm.elements.time.selectedIndex = 0;
+  cart.close();
 });
+cart.addEventListener("close", () => showSuccess(false));
 
+// Floating WhatsApp button. It steps aside while one of these controls is underneath it.
+const whatsappFloat = document.querySelector("#whatsapp-float");
+whatsappFloat.href = whatsappLink(WHATSAPP_GREETING);
+const floatObstacles = document.querySelectorAll("[data-add], #video-toggle, .home-form button, .wholesale-form button");
+let floatObserver;
+
+function watchFloat() {
+  floatObserver?.disconnect();
+  const covered = new Set();
+  const { offsetLeft: left, offsetTop: top, offsetWidth, offsetHeight } = whatsappFloat;
+  const margins = [
+    -top,
+    left + offsetWidth - document.documentElement.clientWidth,
+    top + offsetHeight - window.innerHeight,
+    -left,
+  ];
+  floatObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) covered.add(entry.target);
+      else covered.delete(entry.target);
+    }
+    whatsappFloat.classList.toggle("is-aside", covered.size > 0);
+  }, { rootMargin: margins.map((value) => Math.round(value) + "px").join(" ") });
+  for (const obstacle of floatObstacles) floatObserver.observe(obstacle);
+}
+watchFloat();
+window.addEventListener("resize", watchFloat);
 
 for (const carousel of document.querySelectorAll("[data-featured]:not([hidden])")) {
   const track = carousel.querySelector(".products");
@@ -489,4 +670,3 @@ function openBagFromLink() {
 }
 window.addEventListener("hashchange", openBagFromLink);
 openBagFromLink();
-
