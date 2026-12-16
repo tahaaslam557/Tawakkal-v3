@@ -74,12 +74,12 @@
       <section class="catalogue-group" aria-labelledby="catalogue-fish" data-catalogue-group>
         <h3 id="catalogue-fish">Fish</h3>
         <div class="products">
-          <article class="product" data-id="paplet" data-category="fish" data-price="2200">
+          <article class="product" data-id="paplet" data-english-name="Silver pomfret" data-category="fish" data-price="2200">
             <div class="product-media">            <img src="assets/products/paplet.jpg" alt="Whole silver pomfret on ice" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Silver Paplet</h3><p>Silver pomfret</p>
             <div class="product-bottom"><p><strong>Rs. 2,200</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Silver Paplet to bag">+</button></div></div>
           </article>
-          <article class="product" data-id="surmai" data-category="fish" data-price="1650">
+          <article class="product" data-id="surmai" data-english-name="Kingfish steaks" data-category="fish" data-price="1650">
             <div class="product-media">            <img src="assets/products/surmai.jpg" alt="Raw kingfish steaks on ice" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">FISH STEAKS</p><h3>Surmai Steaks</h3><p>Kingfish steaks</p>
             <div class="product-bottom"><p><strong>Rs. 1,650</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Surmai Steaks to bag">+</button></div></div>
@@ -89,7 +89,7 @@
             <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Red Snapper</h3><p>Whole red snapper</p>
             <div class="product-bottom"><p><strong>Rs. 1,900</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Red Snapper to bag">+</button></div></div>
           </article>
-          <article class="product" data-id="rohu" data-category="fish" data-price="980">
+          <article class="product" data-id="rohu" data-english-name="Freshwater carp" data-category="fish" data-price="980">
             <div class="product-media">            <img src="assets/products/rohu.jpg" width="800" height="800" alt="Whole freshwater carp" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
             <div class="product-body"><p class="product-type">WHOLE FISH</p><h3>Rohu</h3><p>Whole freshwater carp</p>
             <div class="product-bottom"><p><strong>Rs. 980</strong> / kg</p><button type="button" class="add" aria-label="Add 1 kg of Rohu to bag">+</button></div></div>
@@ -268,11 +268,22 @@
       <h2 id="bag-title">Your bag</h2>
       <form method="dialog"><button class="close" aria-label="Close bag">×</button></form>
     </div>
+    <div id="cart-notice" role="status" tabindex="-1"></div>
     <div id="cart-items"></div>
-    <div class="cart-summary" id="cart-summary" hidden><strong>Subtotal</strong><strong id="cart-total"></strong></div>
-    <p class="cart-note">Delivery is calculated at checkout.</p>
-    <button id="start-checkout" class="button button-dark" type="button" hidden>Go to checkout</button>
-    <form method="dialog"><button class="button button-outline">Continue shopping</button></form>
+    <div class="cart-empty" id="cart-empty" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l1.2 12.5H4.8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>
+      <h3>Your bag is empty</h3>
+      <p>Add some fresh catch to get started.</p>
+      <a class="button button-dark" id="cart-shop" href="#shop">Shop the catch</a>
+    </div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-summary" id="cart-summary" hidden><strong>Subtotal</strong><strong id="cart-total"></strong></div>
+      <p class="cart-note">Delivery is calculated at checkout.</p>
+      <div class="cart-actions">
+        <button id="start-checkout" class="button button-dark" type="button" hidden>Go to checkout</button>
+        <form method="dialog"><button class="button button-outline">Continue shopping</button></form>
+      </div>
+    </div>
   </dialog>
   <dialog id="product-detail" aria-labelledby="detail-title">
     <div class="cart-header"><h2 id="detail-title"></h2><form method="dialog"><button class="close" aria-label="Close product details">&times;</button></form></div>
