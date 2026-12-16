@@ -128,25 +128,32 @@ const menuToggle = document.querySelector("#menu-toggle");
 if (siteHeader && menuToggle) {
   const menu = document.querySelector("#main-nav");
 
-  function setMenu(open) {
+  const backdrop = document.createElement("div");
+  backdrop.className = "menu-backdrop";
+  siteHeader.after(backdrop);
+
+  function setMenu(open, returnFocus = true) {
+    if (open === siteHeader.classList.contains("menu-open")) return;
     siteHeader.classList.toggle("menu-open", open);
+    document.documentElement.classList.toggle("menu-locked", open);
     menuToggle.setAttribute("aria-expanded", String(open));
+    if (!open && returnFocus) menuToggle.focus({ preventScroll: true });
   }
+
+  backdrop.addEventListener("click", () => setMenu(false));
 
   menuToggle.addEventListener("click", () => setMenu(!siteHeader.classList.contains("menu-open")));
   document.addEventListener("click", (event) => {
     if (event.target.closest("#main-nav a") || !event.target.closest("#main-nav, #menu-toggle")) setMenu(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !siteHeader.classList.contains("menu-open")) return;
-    setMenu(false);
-    menuToggle.focus();
+    if (event.key === "Escape") setMenu(false);
   });
   menu.addEventListener("focusout", (event) => {
-    if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false);
+    if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false, false);
   });
-  matchMedia("(min-width: 960px)").addEventListener("change", () => setMenu(false));
-  window.addEventListener("pageshow", () => setMenu(false));
+  matchMedia("(min-width: 960px)").addEventListener("change", () => setMenu(false, false));
+  window.addEventListener("pageshow", () => setMenu(false, false));
 }
 
 
