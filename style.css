@@ -268,8 +268,9 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .hero h1 { margin-block: .45rem .65rem; font-size: min(6.6vw, 6.5rem); letter-spacing: .025em; white-space: nowrap; }
 .hero-copy > p:not(.eyebrow) { max-width: none; font-size: clamp(1rem, 3.9vw, 1.25rem); white-space: nowrap; }
 
-.newsletter { background: var(--ink); color: white; padding-block: clamp(2.5rem, 5vw, 5rem); }
-.newsletter-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.25rem, 5vw, 5rem); }
+/* Top part of the footer */
+.newsletter { color: white; }
+.newsletter-inner { padding-block: 56px 40px; border-bottom: 1px solid rgb(228 238 230 / 22%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.25rem, 5vw, 5rem); }
 .newsletter h2, .contact h2 { margin-bottom: .7rem; }
 .newsletter .button-light { margin: 0; white-space: nowrap; }
 .newsletter-fields { display: flex; gap: .6rem; }
@@ -284,7 +285,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .form-status:empty { display: none; }
 #copy-contact { margin-top: .65rem; }
 @media (max-width: 48rem) {
-  .newsletter-inner { grid-template-columns: 1fr; }
+  .newsletter-inner { grid-template-columns: 1fr; padding-block: 40px 32px; }
 }
 @media (max-width: 25rem) {
   .newsletter-fields { flex-direction: column; }

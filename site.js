@@ -8,7 +8,7 @@ if (newsletter) {
     const email = newsletter.elements.email.value.trim();
     try {
       localStorage.setItem("namak-and-tide-newsletter", email);
-      newsletterStatus.textContent = "Signup saved on this device.";
+      newsletterStatus.textContent = "Thanks for subscribing!";
       newsletter.reset();
     } catch {
       newsletterStatus.textContent = "This browser could not save your signup.";

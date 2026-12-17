@@ -87,6 +87,17 @@ function renderFooter() {
   const shopLink = ["index", "shop"].includes(currentPage) ? "#shop" : "shop.html";
   insertHere(`
   <footer class="site-footer">
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap newsletter-inner">
+        <div><h2 id="newsletter-title">Catch the next update</h2><p>Sign up for seasonal seafood, cooking ideas, and shop updates.</p></div>
+        <form id="newsletter-form" class="home-form">
+          <label for="newsletter-email">Email address</label>
+          <div class="newsletter-fields"><input id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button class="button button-light" type="submit">Sign up</button></div>
+          <p class="form-note">No spam — only fresh catch updates and offers.</p>
+          <p class="form-status" id="newsletter-status" role="status"></p>
+        </form>
+      </div>
+    </section>
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html"><img src="assets/Logo.jpeg" alt="Tawakkal" width="640" height="640"></a>
