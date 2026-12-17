@@ -661,7 +661,8 @@ dialog .toast-region { bottom: 1rem; }
 }
 
 /* Product page */
-.product-main { min-height: 100vh; padding-block: 1.25rem clamp(3rem, 6vw, 5rem); }
+#product-page { min-height: 100vh; }
+.product-main { padding-block: 1.25rem clamp(3rem, 6vw, 5rem); }
 .breadcrumb { flex-wrap: wrap; justify-content: start; gap: .1rem .5rem; margin-bottom: 1.1rem; color: var(--muted); font-weight: 500; }
 .breadcrumb > * { padding-block: .3rem; }
 .breadcrumb [aria-current] { color: var(--ink); font-weight: 700; }
@@ -763,3 +764,47 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem 1.5rem; padding: .7rem 1rem; }
 .viewer-caption span { color: #bfe6a8; }
 .viewer-caption a { padding-block: .3rem; color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+/* Header WhatsApp button */
+.nav-actions { display: flex; flex: none; align-items: stretch; gap: .6rem; }
+.header-whatsapp { display: flex; align-items: center; gap: .45rem; padding: 0 .9rem; border: 1px solid rgb(228 238 230 / 45%); border-radius: 999px; color: #fff; font-weight: 700; white-space: nowrap; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.header-whatsapp .whatsapp-icon { width: 1.35rem; height: 1.35rem; color: #25d366; }
+.header-whatsapp:hover { background: #e5f2de; color: var(--ink); transform: translateY(-2px); }
+.header-whatsapp:hover .whatsapp-icon { color: var(--brand-green-dark); }
+.menu-whatsapp { display: none; }
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  .site-header .nav { gap: .75rem; }
+  .site-header #main-nav { column-gap: .7rem; font-size: 1rem; letter-spacing: 0; }
+}
+@media (max-width: 959.98px) {
+  .nav-actions { align-items: center; }
+  .header-whatsapp { justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: #25d366; }
+  .header-whatsapp span { display: none; }
+  .header-whatsapp .whatsapp-icon { width: 1.6rem; height: 1.6rem; color: #fff; }
+  .site-header #main-nav .menu-whatsapp { display: flex; margin-top: 1rem; border-bottom: 0; }
+  .site-header #main-nav .menu-whatsapp:hover { color: var(--ink); text-decoration: none; }
+}
+
+/* Wellness & Nutrition banner */
+.wellness { --gold: #f7c948; padding-block: clamp(2rem, 4vw, 3.5rem); }
+.wellness-inner { display: grid; grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); align-items: center; gap: clamp(1.75rem, 4vw, 4rem); padding: 48px; border-radius: 24px; background: linear-gradient(90deg, #041116, #0b4a43); box-shadow: 0 18px 40px rgb(4 17 22 / 22%); color: #e1ece8; }
+.wellness-label { display: inline-block; padding: .35rem .85rem; border-radius: 999px; background: rgb(255 255 255 / 12%); color: var(--gold); font: 700 .75rem/1.3 var(--heading); letter-spacing: .14em; }
+.wellness h2 { margin-block: 1rem .9rem; color: #fff; font-size: clamp(1.6rem, 3.2vw, 2.75rem); letter-spacing: .01em; text-wrap: balance; }
+.wellness-copy strong { color: var(--gold); }
+.wellness-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.wellness-tags li { padding: .4rem .85rem; border: 1px solid rgb(255 255 255 / 14%); border-radius: 999px; background: rgb(2 11 15 / 45%); color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.wellness-actions { display: grid; gap: .85rem; }
+.wellness-actions .button { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: .5rem .75rem; border-radius: .8rem; font-size: 1.15rem; letter-spacing: 0; line-height: 1.2; text-align: center; transition: filter .2s ease, transform .2s ease; }
+.wellness-actions .button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.wellness-deals { background: var(--gold); color: var(--ink); }
+/* A deeper WhatsApp green, so white text stays readable. */
+.wellness-whatsapp { background: #0f7d48; color: #fff; }
+.wellness :focus-visible { outline-color: #fff; }
+.product-main .wellness { padding-bottom: 0; }
+@media (max-width: 56rem) {
+  .wellness-inner { grid-template-columns: minmax(0, 1fr); padding: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-whatsapp, .wellness-actions .button { transition: none; }
+  .header-whatsapp:hover, .wellness-actions .button:hover { transform: none; }
+}

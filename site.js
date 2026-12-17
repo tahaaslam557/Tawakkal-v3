@@ -57,7 +57,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     }
   });
   document.querySelectorAll(
-    ".usp-strip li, .deals-heading, .deal, .order-steps li, .why > *, .kitchen h2, .categories h2, .category-grid > a, .shop-heading, .catalogue-group > h3, .catalogue-group .product, .featured-group, .about-inner > *, .kitchen-grid article, .faq-inner > *, .newsletter-inner > *, .contact-inner > *, .footer-grid > *"
+    ".usp-strip li, .deals-heading, .deal, .order-steps li, .why > *, .kitchen h2, .categories h2, .category-grid > a, .shop-heading, .catalogue-group > h3, .catalogue-group .product, .featured-group, .about-inner > *, .kitchen-grid article, .faq-inner > *, .newsletter-inner > *, .wellness-inner > *, .contact-inner > *, .footer-grid > *"
   ).forEach((element) => observer.observe(element));
 }
 

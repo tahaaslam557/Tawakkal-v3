@@ -35,6 +35,11 @@ function insertHere(markup) {
   document.currentScript.insertAdjacentHTML("beforebegin", markup);
 }
 
+// Every link with data-whatsapp gets its address from setWhatsappLinks() in shop.js.
+function whatsappButton(className, text) {
+  return `<a class="${className}" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Chat with Tawakkal Seafood on WhatsApp">${WHATSAPP_ICON}<span>${text}</span></a>`;
+}
+
 function renderHeader() {
   const links = NAV_LINKS.map(([page, label]) => (
     `<a href="${page}.html"${page === currentPage ? ' aria-current="page"' : ""}>${label}</a>`
@@ -45,10 +50,36 @@ function renderHeader() {
     <div class="wrap nav">
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true"></span></button>
       <a class="brand" href="index.html"><img src="assets/Logo.jpeg" alt="Tawakkal" width="640" height="640"></a>
-      <nav id="main-nav" aria-label="Main navigation">${links}</nav>
-      <button class="bag" id="open-cart" type="button">Bag <span id="cart-count">0</span></button>
+      <nav id="main-nav" aria-label="Main navigation">${links}${whatsappButton("button button-whatsapp menu-whatsapp", "WhatsApp Us")}</nav>
+      <div class="nav-actions">
+        ${whatsappButton("header-whatsapp", "WhatsApp Us")}
+        <button class="bag" id="open-cart" type="button">Bag <span id="cart-count">0</span></button>
+      </div>
     </div>
   </header>`);
+}
+
+function renderWellness() {
+  const dealsLink = ["index", "deals"].includes(currentPage) ? "#deals" : "deals.html";
+  insertHere(`
+  <section class="wrap wellness" aria-labelledby="wellness-title">
+    <div class="wellness-inner">
+      <div class="wellness-copy">
+        <p class="wellness-label">WELLNESS &amp; NUTRITION</p>
+        <h2 id="wellness-title">Why Fresh, Unfrozen Seafood Matters for Your Family</h2>
+        <p>Unlike stale market fish that loses nutrients over days, freshly caught Arabian Sea seafood keeps more of its <strong>Omega-3 fatty acids, lean protein, iodine and heart-healthy vitamins</strong> — with clean taste and no fishy smell.</p>
+        <ul class="wellness-tags">
+          <li><span aria-hidden="true">♥</span> Heart &amp; Brain Health (Omega-3)</li>
+          <li><span aria-hidden="true">💪</span> High Lean Protein</li>
+          <li><span aria-hidden="true">❄️</span> Hygienic Cold-Chain Delivery</li>
+        </ul>
+      </div>
+      <div class="wellness-actions">
+        <a class="button wellness-deals" href="${dealsLink}">Claim Free Karachi Delivery</a>
+        ${whatsappButton("button wellness-whatsapp", "Chat With Us on WhatsApp")}
+      </div>
+    </div>
+  </section>`);
 }
 
 function renderFooter() {

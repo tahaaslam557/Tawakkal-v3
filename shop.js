@@ -598,6 +598,13 @@ cart.addEventListener("close", () => showSuccess(false));
 // Floating WhatsApp button. It steps aside while one of these controls is underneath it.
 const whatsappFloat = document.querySelector("#whatsapp-float");
 whatsappFloat.href = whatsappLink(WHATSAPP_GREETING);
+
+// Header, mobile menu and wellness banner buttons. product.js swaps in a message about the product.
+function setWhatsappLinks(message) {
+  for (const link of document.querySelectorAll("[data-whatsapp]")) link.href = whatsappLink(message);
+}
+setWhatsappLinks("Assalam-o-Alaikum Tawakkal Seafood! I'd like to ask about today's fresh catch and combo deals.");
+
 let floatObserver;
 
 function watchFloat() {
@@ -617,7 +624,7 @@ function watchFloat() {
     }
     whatsappFloat.classList.toggle("is-aside", covered.size > 0);
   }, { rootMargin: margins.map((value) => Math.round(value) + "px").join(" ") });
-  const obstacles = document.querySelectorAll("[data-add], #video-toggle, .product-whatsapp, .video-caption a, .video-play, .home-form button, .wholesale-form button");
+  const obstacles = document.querySelectorAll("[data-add], #video-toggle, .product-whatsapp, .video-caption a, .video-play, .wellness-actions a, .home-form button, .wholesale-form button");
   for (const obstacle of obstacles) floatObserver.observe(obstacle);
 }
 watchFloat();

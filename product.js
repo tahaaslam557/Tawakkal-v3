@@ -99,6 +99,7 @@
       <div class="products">${relatedProducts().map(productCard).join("")}</div>
     </section>`;
   watchFloat();
+  setWhatsappLinks(`Assalam-o-Alaikum! I'd like to ask about ${product.name} (${formatPrice(product.price)}${isDeal ? "" : "/kg"}).`);
 
   // Quantity, total and WhatsApp order. The bag stores whole kilograms, so the step is 1 kg.
   let quantity = 1;
