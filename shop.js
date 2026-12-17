@@ -20,11 +20,15 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
 }
 
+function productUrl(id) {
+  return "product.html?id=" + encodeURIComponent(id);
+}
+
 function productCard(product) {
   const name = escapeHtml(product.name);
   return `<article class="product" data-id="${product.id}" data-category="${product.category}">
     <div class="product-media"><img src="${product.image}" alt="${escapeHtml(product.alt)}" width="800" height="800" loading="lazy"><span class="fresh-badge">Fresh Catch</span></div>
-    <div class="product-body"><p class="product-type">${escapeHtml(product.label)}</p><h3><button type="button" class="product-link">${name}</button></h3><p>${escapeHtml(product.description)}</p>
+    <div class="product-body"><p class="product-type">${escapeHtml(product.label)}</p><h3><a class="product-link" href="${productUrl(product.id)}">${name}</a></h3><p>${escapeHtml(product.description)}</p>
     <div class="product-bottom"><p><strong>${formatPrice(product.price)}</strong> / kg</p><button type="button" class="add" data-add aria-label="Add 1 kg of ${name} to bag">+</button></div></div>
   </article>`;
 }
@@ -42,7 +46,7 @@ function dealPrice(deal) {
 }
 
 function dealCard(deal, large) {
-  const thumbnails = deal.items.map((item) => `<img src="${item.image}" alt="" width="80" height="80" loading="lazy">`).join("");
+  const thumbnails = deal.items.map((item) => `<img src="${products.get(item.product).image}" alt="" width="80" height="80" loading="lazy">`).join("");
   return `<article class="deal${deal.featured ? " deal-featured" : ""}" data-id="${deal.id}">
     ${deal.featured ? '<p class="deal-ribbon"><span aria-hidden="true">★</span> MOST POPULAR <span aria-hidden="true">★</span></p>' : ""}
     <div class="deal-media">
@@ -53,7 +57,7 @@ function dealCard(deal, large) {
       <span class="deal-delivery">Free Karachi Delivery</span>
     </div>
     <div class="deal-body">
-      <h3><button type="button" class="product-link">${escapeHtml(deal.title)}</button></h3>
+      <h3><a class="product-link" href="${productUrl(deal.id)}">${escapeHtml(deal.title)}</a></h3>
       ${large ? `<p class="deal-audience">${escapeHtml(deal.audience)}</p>` : ""}
       <p class="deal-bundle">${escapeHtml(deal.bundle)}</p>
       <p class="deal-price">${dealPrice(deal)}</p>
@@ -101,8 +105,9 @@ function loadBag() {
   const saved = new Map();
   try {
     const data = JSON.parse(localStorage.getItem(storageKey)) || {};
-    for (const [id, quantity] of Object.entries(data)) {
-      if (products.has(id) && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99) saved.set(id, quantity);
+    for (const [savedId, quantity] of Object.entries(data)) {
+      const id = RENAMED_IDS[savedId] || savedId;
+      if (products.has(id) && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99) saved.set(id, Math.min(99, quantity + (saved.get(id) || 0)));
     }
   } catch {
     // Keep the bag usable if storage is unavailable.
@@ -147,7 +152,12 @@ function productThumbnail(id, alt) {
   image.className = "thumbnail";
   image.src = products.get(id).image;
   image.alt = alt;
-  return image;
+  const link = document.createElement("a");
+  link.className = "cart-thumbnail";
+  link.href = productUrl(id);
+  link.tabIndex = -1; // The name next to it is the same link.
+  link.append(image);
+  return link;
 }
 
 function removeButton(id, product) {
@@ -177,9 +187,12 @@ function renderBag() {
     row.className = "cart-row";
     row.dataset.row = id;
     // Reuse the image element so it doesn't flicker when the quantity changes.
-    if (!cartThumbnails.has(id)) cartThumbnails.set(id, productThumbnail(id, product.name));
+    if (!cartThumbnails.has(id)) cartThumbnails.set(id, productThumbnail(id, ""));
     const title = document.createElement("strong");
-    title.textContent = product.name;
+    const titleLink = document.createElement("a");
+    titleLink.href = productUrl(id);
+    titleLink.textContent = product.name;
+    title.append(titleLink);
     const info = document.createElement("div");
     info.className = "cart-info";
     info.append(title);
@@ -326,9 +339,11 @@ if (search) {
   filterProducts();
 }
 
-for (const button of document.querySelectorAll("[data-add]")) {
-  button.addEventListener("click", () => changeQuantity(button.closest("[data-id]").dataset.id, 1));
-}
+// Buttons add one unless they carry a data-quantity. Must stay on document: site.js reacts after it.
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-add]");
+  if (button) changeQuantity(button.closest("[data-id]").dataset.id, Number(button.dataset.quantity || 1));
+});
 document.querySelector("#open-cart").addEventListener("click", () => cart.showModal());
 cartItems.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-id]");
@@ -361,14 +376,33 @@ for (const link of document.querySelectorAll("[data-category-link]")) {
   });
 }
 
+// Videos on this site never play sound. Use playMuted() instead of video.play().
+function keepMuted(video) {
+  const mute = () => {
+    if (!video.muted) video.muted = true;
+    if (video.volume) video.volume = 0;
+  };
+  video.defaultMuted = true;
+  video.disablePictureInPicture = true;
+  mute();
+  video.addEventListener("volumechange", mute);
+}
+
+function playMuted(video) {
+  video.muted = true;
+  video.volume = 0;
+  return video.play();
+}
+
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const heroVideo = document.querySelector("#hero-video");
 if (heroVideo) {
   const videoToggle = document.querySelector("#video-toggle");
+  keepMuted(heroVideo);
 
   function playHero() {
     if (!heroVideo.hasAttribute("src")) heroVideo.src = heroVideo.dataset.src;
-    heroVideo.play().catch(() => {
+    playMuted(heroVideo).catch(() => {
       videoToggle.textContent = "Play video";
     });
   }
@@ -387,56 +421,7 @@ if (heroVideo) {
   if (!motionPreference.matches) playHero();
 }
 
-const detail = document.querySelector("#product-detail");
-const detailForm = document.querySelector("#detail-form");
-const detailQuantity = document.querySelector("#detail-quantity");
-let selectedProduct;
-
-function openDetail(card) {
-  selectedProduct = card.dataset.id;
-  const product = products.get(selectedProduct);
-  const isDeal = product.type === "deal";
-  const image = document.querySelector("#detail-image");
-  image.src = product.image;
-  image.alt = product.alt;
-  document.querySelector("#detail-title").textContent = product.name;
-  document.querySelector("#detail-description").textContent = isDeal ? product.bundle + " · Free Karachi delivery" : product.description;
-  const items = document.querySelector("#detail-items");
-  items.hidden = !isDeal;
-  items.innerHTML = isDeal ? dealItems(product) : "";
-  document.querySelector("#detail-price").innerHTML = isDeal ? dealPrice(product) : formatPrice(product.price) + " / kg";
-  document.querySelector("#detail-unit").textContent = isDeal ? "Bundles" : "Weight (kg)";
-  detailForm.reset();
-  detail.showModal();
-}
-
-for (const trigger of document.querySelectorAll(".product-link")) {
-  trigger.addEventListener("click", () => openDetail(trigger.closest("[data-id]")));
-}
-
-// Clicking anywhere else on a card opens the same popup. The name button stays the keyboard control.
-let pressStart = null;
-document.addEventListener("pointerdown", (event) => {
-  pressStart = { x: event.clientX, y: event.clientY };
-}, { passive: true });
-document.addEventListener("touchstart", () => {}, { passive: true }); // Lets iOS show the :active state.
-document.addEventListener("click", (event) => {
-  const start = pressStart;
-  pressStart = null;
-  const card = event.target.closest(".product, .deal");
-  if (!card || event.target.closest("button, a, input, select, textarea, label")) return;
-  if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
-  const selection = getSelection();
-  if (!selection.isCollapsed && selection.containsNode(card, true)) return;
-  openDetail(card);
-});
-
-detailForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  changeQuantity(selectedProduct, detailQuantity.valueAsNumber);
-  detail.close();
-  cart.showModal();
-});
+document.addEventListener("touchstart", () => {}, { passive: true }); // Lets iOS show the :active state on cards.
 
 // WhatsApp orders
 const customerKey = "tawakkal-customer";
@@ -613,7 +598,6 @@ cart.addEventListener("close", () => showSuccess(false));
 // Floating WhatsApp button. It steps aside while one of these controls is underneath it.
 const whatsappFloat = document.querySelector("#whatsapp-float");
 whatsappFloat.href = whatsappLink(WHATSAPP_GREETING);
-const floatObstacles = document.querySelectorAll("[data-add], #video-toggle, .home-form button, .wholesale-form button");
 let floatObserver;
 
 function watchFloat() {
@@ -633,7 +617,8 @@ function watchFloat() {
     }
     whatsappFloat.classList.toggle("is-aside", covered.size > 0);
   }, { rootMargin: margins.map((value) => Math.round(value) + "px").join(" ") });
-  for (const obstacle of floatObstacles) floatObserver.observe(obstacle);
+  const obstacles = document.querySelectorAll("[data-add], #video-toggle, .product-whatsapp, .video-caption a, .video-play, .home-form button, .wholesale-form button");
+  for (const obstacle of obstacles) floatObserver.observe(obstacle);
 }
 watchFloat();
 window.addEventListener("resize", watchFloat);

@@ -1,12 +1,13 @@
 "use strict";
 
-// Header, navigation, footer, bag, product popup and WhatsApp button shared by every page.
+// Header, navigation, footer, bag and WhatsApp button shared by every page.
 // Loaded without defer so the header is in place before the page first paints.
 const NAV_LINKS = [
   ["index", "Home"],
   ["about", "About Us"],
   ["shop", "Shop"],
   ["deals", "Combo Deals"],
+  ["videos", "Videos"],
   ["faq", "FAQ"],
   ["contact", "Contact Us"],
   ["wholesale", "Wholesale Orders"],
@@ -64,6 +65,7 @@ function renderFooter() {
         <h2>Explore</h2>
         <a href="shop.html">Shop seafood</a>
         <a href="deals.html">Combo Deals</a>
+        <a href="videos.html">Videos</a>
         <a href="about.html">About Us</a>
         <a href="wholesale.html">Wholesale Orders</a>
       </div>
@@ -159,16 +161,5 @@ function renderFooter() {
         <button class="button button-outline" id="back-to-bag" type="button">Back to bag</button>
       </div>
     </div>
-  </dialog>
-  <dialog id="product-detail" aria-labelledby="detail-title">
-    <div class="cart-header"><h2 id="detail-title"></h2><form method="dialog"><button class="close" aria-label="Close product details">&times;</button></form></div>
-    <img id="detail-image" class="detail-image" alt="">
-    <p id="detail-description"></p>
-    <ul id="detail-items" class="checklist" hidden></ul>
-    <p id="detail-price"></p>
-    <form id="detail-form" class="detail-form">
-      <label><span id="detail-unit"></span><input id="detail-quantity" type="number" min="1" max="99" value="1" required></label>
-      <button class="button button-dark" type="submit">Add to bag</button>
-    </form>
   </dialog>`);
 }

@@ -172,7 +172,7 @@ function bumpBag() {
   ], { duration: 400, easing: "ease-out" });
 }
 
-function flyToBag(image) {
+function flyToBag(image, quantity) {
   const from = image.getBoundingClientRect();
   const to = bagButton.getBoundingClientRect();
   const x = to.left + to.width / 2 - (from.left + from.width / 2);
@@ -201,11 +201,11 @@ function flyToBag(image) {
       opacity: 1 - .4 * t,
     };
   });
-  inFlight += 1;
+  inFlight += quantity;
   showCount();
   const land = () => {
     clone.remove();
-    inFlight -= 1;
+    inFlight -= quantity;
     bumpBag();
   };
   clone.animate(frames, { duration: 700, easing: "ease-in-out", fill: "forwards" }).finished.then(land, land);
@@ -215,7 +215,7 @@ function markAdded(button, name) {
   const previous = addedTimers.get(button);
   if (previous) clearTimeout(previous.timer);
   const { text, label } = previous || { text: button.textContent, label: button.getAttribute("aria-label") };
-  button.textContent = button.classList.contains("deal-add") ? "✓ Added" : "✓";
+  button.textContent = button.classList.contains("add") ? "✓" : "✓ Added";
   button.classList.add("is-added");
   button.setAttribute("aria-label", name + " added to bag");
   addedTimers.set(button, {
@@ -296,15 +296,16 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-add]");
   if (!button) return;
   const card = button.closest("[data-id]");
-  const image = card.querySelector("img");
+  const image = card.querySelector("[data-fly]") || card.querySelector("img");
   const product = products.get(card.dataset.id);
-  if (Number(bagCount.textContent) === countBeforeClick) {
+  const added = Number(bagCount.textContent) - countBeforeClick;
+  if (!added) {
     showToast(image, product.name, "Maximum of " + formatQuantity(product, 99) + " already in bag");
     return;
   }
   markAdded(button, product.name);
-  if (product.type === "deal") showToast(image, product.shortName + " added to bag · " + formatPrice(product.price), product.title);
-  else showToast(image, product.name + " added to bag", "1 kg · " + formatPrice(product.price));
+  if (product.type === "deal") showToast(image, product.shortName + " added to bag · " + formatPrice(product.price * added), (added > 1 ? added + " × " : "") + product.title);
+  else showToast(image, product.name + " added to bag", added + " kg · " + formatPrice(product.price * added));
   if (reducedMotion.matches) bumpBag();
-  else flyToBag(image);
+  else flyToBag(image, added);
 });

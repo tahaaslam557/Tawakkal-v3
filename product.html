@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fresh fish, prawns and seafood delivered free across Karachi.">
+  <meta property="og:title" content="Fresh Seafood | Tawakkal Seafood Karachi">
+  <meta property="og:description" content="Fresh fish, prawns and seafood delivered free across Karachi.">
+  <meta property="og:image" content="assets/about/fresh-catch.jpg">
+  <title>Fresh Seafood | Tawakkal Seafood Karachi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/Logo.jpeg" type="image/jpeg">
+  <meta name="theme-color" content="#041116">
+  <link rel="stylesheet" href="style.css">
+  <script src="layout.js"></script>
+  <script src="data.js" defer></script>
+  <script src="shop.js" defer></script>
+  <script src="product.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <script>renderHeader();</script>
+  <main id="main" class="product-main">
+    <div class="wrap" id="product-page"></div>
+  </main>
+  <dialog id="photo-viewer" class="viewer" aria-label="Product photos">
+    <div class="viewer-stage" id="photo-stage"><img id="photo-large" alt="" draggable="false"></div>
+    <p class="viewer-count" id="photo-count" aria-live="polite"></p>
+    <form method="dialog"><button class="viewer-close" aria-label="Close photos">&times;</button></form>
+    <button type="button" class="viewer-arrow" data-step="-1" aria-label="Previous photo"><span aria-hidden="true">&lsaquo;</span></button>
+    <button type="button" class="viewer-arrow" data-step="1" aria-label="Next photo"><span aria-hidden="true">&rsaquo;</span></button>
+  </dialog>
+  <script>renderFooter();</script>
+</body>
+</html>

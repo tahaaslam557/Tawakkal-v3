@@ -1,6 +1,6 @@
 # Tawakkal website: image list
 
-Every photo on the site is listed below. The current files are placeholders.
+Every photo on the site is listed below. Real client photos are in place except where a row says **TODO: real photo needed**.
 
 **To swap a photo:** save the new one as a `.jpg` with exactly the same file name (lowercase) and put it in the same folder, replacing the old file. No code changes are needed.
 
@@ -25,35 +25,41 @@ The hero also plays a background video, `hero.mp4` (project root), which **cover
 
 ## Products
 
-Each photo appears on the product card (Home and Shop) and in the product details pop-up, where it is cropped wider. Some also appear under "Hot Selling" or "Best Sellers".
+Each photo appears on the product card (Home and Shop) and in the bag. Products without a gallery also use it on their product page. Some also appear under "Hot Selling" or "Best Sellers".
 
 | File | Product | Recommended size | Ratio |
 | --- | --- | --- | --- |
-| `assets/products/paplet.jpg` | Silver Paplet | 1000 × 1000 | 1:1 |
-| `assets/products/surmai.jpg` | Surmai Steaks | 1000 × 1000 | 1:1 |
-| `assets/products/snapper.jpg` | Red Snapper | 1000 × 1000 | 1:1 |
-| `assets/products/rohu.jpg` | Rohu | 1000 × 1000 | 1:1 |
-| `assets/products/prawns.jpg` | Tiger Prawns | 1000 × 1000 | 1:1 |
-| `assets/products/white-prawns.jpg` | White Prawns | 1000 × 1000 | 1:1 |
-| `assets/products/peeled-prawns.jpg` | Peeled Prawns | 1000 × 1000 | 1:1 |
-| `assets/products/king-prawns.jpg` | King Prawns | 1000 × 1000 | 1:1 |
-| `assets/products/squid.jpg` | Whole Squid | 1000 × 1000 | 1:1 |
-| `assets/products/crab.jpg` | Blue Crab | 1000 × 1000 | 1:1 |
-| `assets/products/lobster.jpg` | Spiny Lobster | 1000 × 1000 | 1:1 |
-| `assets/products/octopus.jpg` | Octopus Tentacles | 1000 × 1000 | 1:1 |
+| `assets/products/paplet.jpg` | Silver Paplet | 1200 × 1200 | 1:1 |
+| `assets/products/surmai.jpg` | Surmai Steaks (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+| `assets/products/snapper.jpg` | Red Snapper (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+| `assets/products/rohu.jpg` | Rohu (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+| `assets/products/sole-fillets.jpg` | Sole Fillets, and "Boneless Finger" in the deals | 1200 × 1200 | 1:1 |
+| `assets/products/tiger-prawns.jpg` | Tiger Prawns | 1200 × 1200 | 1:1 |
+| `assets/products/white-prawns.jpg` | White Prawns | 1200 × 1200 | 1:1 |
+| `assets/products/peeled-prawns.jpg` | Peeled Prawns (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+| `assets/products/king-prawns.jpg` | King Prawns | 1200 × 1200 | 1:1 |
+| `assets/products/squid.jpg` | Whole Squid (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+| `assets/products/crab.jpg` | Blue Crab (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+| `assets/products/spiny-lobster.jpg` | Spiny Lobster | 1200 × 1200 | 1:1 |
+| `assets/products/octopus.jpg` | Octopus Tentacles (**TODO: real photo needed**) | 1200 × 1200 | 1:1 |
+
+## Product galleries
+
+Extra photos for the product pages are in `assets/gallery/<product>/01.jpg`, `02.jpg` and so on (1600px on the long edge, any ratio; they are never cropped on the main view). MEDIA.md lists them. To add one, save it with the next number and raise that product's photo count in `data.js`.
+
+`assets/extra/` holds spare client photos that are not used on the site.
 
 ## Combo deals
 
-The deal photo appears on the deal card (Home and Combo Deals), in the deal pop-up and in the bag. **The current deal photos are temporary**, made from the product photos above.
+The deal photo appears on the deal card (Home and Combo Deals), on the deal's product page and in the bag.
 
 | File | Deal | Recommended size | Ratio |
 | --- | --- | --- | --- |
-| `assets/deals/deal-1.jpg` | Deal No. 1, Royal Pomfret Feast | 1200 × 900 | 4:3 |
-| `assets/deals/deal-2.jpg` | Deal No. 2, Surmai & Prawn Classic | 1200 × 900 | 4:3 |
-| `assets/deals/deal-3.jpg` | Deal No. 3, Double Prawns & Finger | 1200 × 900 | 4:3 |
-| `assets/deals/boneless-finger.jpg` | Small "Boneless Finger" picture on all three deals (currently a drawing) | 800 × 800 | 1:1 |
+| `assets/deals/deal-1-royal-pomfret.jpg` | Deal No. 1, Royal Pomfret Feast | 1200 × 900 | 4:3 |
+| `assets/deals/deal-2-surmai-prawn.jpg` | Deal No. 2, Surmai & Prawn Classic | 1200 × 900 | 4:3 |
+| `assets/deals/deal-3-prawns-finger.jpg` | Deal No. 3, Double Prawns & Finger | 1200 × 900 | 4:3 |
 
-The other small pictures on the deal cards reuse the Silver Paplet, Surmai Steaks and Tiger Prawns product photos.
+The small pictures on the deal cards reuse the Silver Paplet, Surmai Steaks, Tiger Prawns and Sole Fillets product photos.
 
 ## About and shop photos
 
@@ -64,7 +70,7 @@ The other small pictures on the deal cards reuse the Silver Paplet, Surmai Steak
 
 ## Recipes
 
-`assets/recipes/` is reserved. The recipe cards ("What are you cooking?") are text only, so no recipe photos are needed at present.
+`assets/recipes/` is reserved. The recipe cards ("What are you cooking?") are text only, so no recipe photos are shown at present. **TODO: real photo needed** if recipe pictures are added.
 
 ## Logo
 

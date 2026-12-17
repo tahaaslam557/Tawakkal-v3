@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch Tawakkal's fresh paplet, surmai, prawns and fillets exactly as they arrive in Karachi.">
+  <meta property="og:title" content="Fresh Catch Videos | Tawakkal Seafood Karachi">
+  <meta property="og:description" content="Watch Tawakkal's fresh paplet, surmai, prawns and fillets exactly as they arrive in Karachi.">
+  <meta property="og:image" content="assets/videos/paplet-1-poster.jpg">
+  <title>Fresh Catch Videos | Tawakkal Seafood Karachi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/Logo.jpeg" type="image/jpeg">
+  <meta name="theme-color" content="#041116">
+  <link rel="stylesheet" href="style.css">
+  <script src="layout.js"></script>
+  <script src="data.js" defer></script>
+  <script src="shop.js" defer></script>
+  <script src="videos.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <script>renderHeader();</script>
+  <main id="main">
+    <section class="wholesale-hero"><div class="wrap"><h1>Fresh Catch Videos</h1><p>See our seafood exactly as it arrives — fresh, cleaned and ready for your kitchen.</p></div></section>
+    <section class="videos" aria-label="Videos">
+      <div class="wrap">
+        <div class="filters" id="video-filters" role="group" aria-label="Video categories"></div>
+        <p id="video-results" class="sr-only" role="status"></p>
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="video-viewer" class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-stage viewer-video" id="viewer-box"></div>
+    <div class="viewer-caption"><p><strong id="viewer-title"></strong> <span id="viewer-count"></span></p><a id="viewer-shop">Shop this <span aria-hidden="true">→</span></a></div>
+    <form method="dialog"><button class="viewer-close" aria-label="Close video">&times;</button></form>
+    <button type="button" class="viewer-arrow" data-step="-1" aria-label="Previous video"><span aria-hidden="true">&lsaquo;</span></button>
+    <button type="button" class="viewer-arrow" data-step="1" aria-label="Next video"><span aria-hidden="true">&rsaquo;</span></button>
+  </dialog>
+  <script>renderFooter();</script>
+</body>
+</html>

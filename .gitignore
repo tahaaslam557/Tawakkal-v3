@@ -1,0 +1,6 @@
+# Client source files
+incoming-photos/
+incoming-videos/
+
+# Videos not used on the site: they mainly show a person (see VIDEOS.md)
+assets/videos/Tawakkal-MVI_*
