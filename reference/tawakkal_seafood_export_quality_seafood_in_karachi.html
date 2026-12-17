@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tawakkal Seafood | Export-Quality Fresh Seafood Delivered Across Karachi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            ocean: {
+              950: '#041424',
+              900: '#08233d',
+              800: '#0e3558',
+              700: '#154b7a',
+              100: '#e0f2fe',
+              50: '#f0f9ff',
+            },
+            coral: {
+              500: '#f97316',
+              600: '#ea580c',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & subtle animations */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-ocean-800 selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-ocean-950 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium border-b border-ocean-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+      <span class="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        ALL KARACHI FREE DELIVERY
+      </span>
+      <span class="hidden sm:inline text-ocean-700">|</span>
+      <span class="text-slate-200">90–95% Rare Export-Grade Catch • Previously Supplied Exclusively to Top Restaurants</span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-900 to-ocean-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 16s3-4 10-4 10 4 10 4" stroke-linecap="round"/>
+            <path d="M6 12c2-3 5-5 10-5 2 0 4 1 6 3-2 2-4 3-6 3-5 0-8-2-10-1z" fill="currentColor" fill-opacity="0.25"/>
+            <circle cx="17" cy="9.5" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif font-bold text-xl sm:text-2xl text-ocean-950 tracking-tight leading-none">Tawakkal Seafood</span>
+          <span class="block text-[11px] font-semibold uppercase tracking-widest text-teal-700 mt-1">Export Quality • Karachi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#deals" class="hover:text-ocean-900 transition-colors">Combo Deals</a>
+        <a href="#why-us" class="hover:text-ocean-900 transition-colors">Why Export Grade?</a>
+        <a href="#cuts" class="hover:text-ocean-900 transition-colors">Steaks & Single Cuts</a>
+        <a href="#health" class="hover:text-ocean-900 transition-colors">Health Benefits</a>
+      </nav>
+
+      <!-- Actions: WhatsApp & Cart -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button onclick="openSettingsModal()" title="Set Store WhatsApp Number" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-ocean-900 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          <span id="headerPhoneDisplay">Karachi Desk</span>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-ocean-900 hover:bg-ocean-800 text-white font-semibold text-sm px-4 py-2.5 rounded-2xl shadow-md hover:shadow-lg transition active:scale-95">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <span>Cart</span>
+          <span id="cartBadge" class="bg-amber-400 text-ocean-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-800 text-white">
+    <!-- Decorative subtle radial glow -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Now Serving Karachi Homes Directly — No Fish Market Hassle
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.15] tracking-tight">
+            The Export-Grade Seafood <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Top Restaurants Serve</span>—Now at Your Doorstep.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            90–95% of Karachi never gets to taste true export-quality catch. We used to supply exclusively to premier restaurants—now we bring hygienic, freshly cleaned, ready-to-cook fish & prawns straight to your home with <strong class="text-white">All Karachi Free Delivery</strong>.
+          </p>
+
+          <!-- Key Trust Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 font-bold">95%</div>
+              <div class="text-xs leading-snug text-slate-200"><strong class="block text-white">Rare Export Grade</strong>Superior texture & freshness</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-teal-400/20 text-teal-300 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div class="text-xs leading-snug text-slate-200"><strong class="block text-white">100% Hygienic Prep</strong>Cleaned & packed in cold chain</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              </div>
+              <div class="text-xs leading-snug text-slate-200"><strong class="block text-white">Skip the Market</strong>Fresh peace to your door</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#deals" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-ocean-950 font-bold px-7 py-4 rounded-2xl shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+              <span>Explore Karachi Combo Deals</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </a>
+            <a href="#cuts" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-4 rounded-2xl transition text-sm sm:text-base">
+              <span>Sole Fish Fillets & Steaks</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-white/15 shadow-2xl bg-ocean-900">
+            <img 
+              src="watermarked_img_5215258445899672386.jpg" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x650/08233d/fbbf24?text=Tawakkal+Export+Quality+Silver+Pomfret';"
+              alt="Fresh export-quality Silver Pomfret on crushed ice" 
+              class="w-full h-80 sm:h-96 object-cover object-center hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/35 to-transparent"></div>
+            
+            <!-- Floating Badge -->
+            <div class="absolute top-4 right-4 bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg">
+              Free Delivery All Karachi
+            </div>
+
+            <!-- Real Catch Mini Gallery Strip -->
+            <div class="absolute top-4 left-4 flex items-center gap-1.5 bg-ocean-950/80 backdrop-blur-md p-1.5 rounded-2xl border border-white/15">
+              <img src="watermarked_img_3891613094884534226.jpg" onerror="this.style.display='none'" alt="Fresh Prawns" class="w-9 h-9 rounded-xl object-cover border border-white/20" />
+              <img src="watermarked_img_1477477792510799103.jpg" onerror="this.style.display='none'" alt="Sole Fish Fillets" class="w-9 h-9 rounded-xl object-cover border border-white/20" />
+              <img src="watermarked_img_13600748292467238215.jpg" onerror="this.style.display='none'" alt="Boneless Finger Strips" class="w-9 h-9 rounded-xl object-cover border border-white/20" />
+            </div>
+
+            <div class="absolute bottom-0 inset-x-0 p-6">
+              <p class="text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">Craving Fish Steak or Grilled Fresh Fish?</p>
+              <p class="text-white font-serif text-xl font-bold">From Fresh Catch to Hygienic Doorstep Delivery</p>
+              <p class="text-slate-300 text-xs mt-1.5">Zero market smell, zero hassle—just pure, restaurant-grade seafood ready for your pan or grill.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED COMBO DEALS SECTION -->
+  <section id="deals" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-teal-700 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full mb-3">
+        Updated Value Bundles
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ocean-950">Karachi Family Seafood Combo Deals</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">
+        Hand-picked export-grade combinations cleaned hygienically and delivered straight to your doorstep anywhere in Karachi—with <strong class="text-ocean-900">100% Free Delivery</strong>.
+      </p>
+    </div>
+
+    <!-- 3 Combo Deals Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+
+      <!-- DEAL NO. 1 -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+        <div class="relative h-56 overflow-hidden bg-ocean-900">
+          <img 
+            src="watermarked_img_5215258445899672386.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0e3558/ffffff?text=Deal+No.+1+Silver+Pomfret';"
+            alt="Deal 1 Silver Pomfret Prawns and Boneless Finger" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/85 via-ocean-950/20 to-transparent"></div>
+          <span class="absolute top-4 left-4 bg-ocean-950/90 backdrop-blur text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl border border-white/10">
+            Deal No. 1
+          </span>
+          <!-- Included Cut Thumbnails -->
+          <div class="absolute bottom-3 left-4 flex items-center gap-1.5">
+            <img src="watermarked_img_3891613094884534226.jpg" onerror="this.style.display='none'" alt="Prawns" title="1 kg Prawns" class="w-8 h-8 rounded-lg object-cover border border-white/40 shadow" />
+            <img src="watermarked_img_13600748292467238215.jpg" onerror="this.style.display='none'" alt="Boneless Finger" title="1 kg Boneless Finger" class="w-8 h-8 rounded-lg object-cover border border-white/40 shadow" />
+          </div>
+          <span class="absolute bottom-3 right-4 bg-emerald-500/95 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+            Free Karachi Delivery
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <h3 class="font-serif text-2xl font-bold text-ocean-950">Royal Pomfret Feast</h3>
+          </div>
+
+          <div class="mb-5 pb-5 border-b border-slate-100">
+            <span class="text-xs font-semibold text-slate-400 uppercase block">Complete 3 KG Bundle</span>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span class="text-3xl font-extrabold text-ocean-900">Rs. 5,300</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Net Price</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Pomfret</strong> (Export-Grade Fresh Silver Pomfret)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Prawns</strong> (Cleaned & Hygienic Wild Catch)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Boneless Finger</strong> (Ready to Fry/Grill)</span>
+            </li>
+          </ul>
+
+          <button 
+            onclick="addToCart('deal-1', 'Deal No. 1 (1kg Pomfret + 1kg Prawns + 1kg Boneless Finger)', 5300)"
+            class="w-full py-3.5 px-5 rounded-2xl bg-ocean-900 hover:bg-ocean-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <span>Add Deal No. 1 to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DEAL NO. 2 (FEATURED / BESTSELLER) -->
+      <div class="bg-white rounded-3xl border-2 border-amber-400 shadow-2xl relative flex flex-col overflow-hidden group md:-translate-y-2">
+        <div class="bg-gradient-to-r from-amber-400 to-amber-500 text-ocean-950 text-center text-xs font-extrabold uppercase tracking-widest py-2">
+          ★ Most Popular • All Karachi Free Delivery ★
+        </div>
+
+        <div class="relative h-56 overflow-hidden bg-ocean-900">
+          <img 
+            src="watermarked_img_3891613094884534226.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/08233d/fbbf24?text=Deal+No.+2+Prawns+%26+Surmai';"
+            alt="Deal 2 Prawns Surmai and Boneless Finger" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/85 via-ocean-950/20 to-transparent"></div>
+          <span class="absolute top-4 left-4 bg-amber-400 text-ocean-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl shadow">
+            Deal No. 2
+          </span>
+          <!-- Included Cut Thumbnails -->
+          <div class="absolute bottom-3 left-4 flex items-center gap-1.5">
+            <img src="watermarked_img_13600748292467238215.jpg" onerror="this.style.display='none'" alt="Boneless Finger" title="1 kg Boneless Finger" class="w-8 h-8 rounded-lg object-cover border border-white/40 shadow" />
+          </div>
+          <span class="absolute bottom-3 right-4 bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+            All Karachi Free Delivery
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <h3 class="font-serif text-2xl font-bold text-ocean-950">Surmai & Prawn Classic</h3>
+          </div>
+
+          <div class="mb-5 pb-5 border-b border-slate-100">
+            <span class="text-xs font-semibold text-slate-400 uppercase block">Complete 3 KG Bundle</span>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span class="text-3xl font-extrabold text-ocean-900">Rs. 5,000</span>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md">All Karachi Free Delivery</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Prawns</strong> (Restaurant-Grade Selection)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Surmai</strong> (Kingfish Steaks / Slices)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Boneless Finger</strong> (Kids & Family Favorite)</span>
+            </li>
+          </ul>
+
+          <button 
+            onclick="addToCart('deal-2', 'Deal No. 2 (1kg Prawns + 1kg Surmai + 1kg Boneless Finger)', 5000)"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-ocean-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <span>Add Deal No. 2 to Cart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DEAL NO. 3 -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+        <div class="relative h-56 overflow-hidden bg-ocean-900">
+          <img 
+            src="watermarked_img_13600748292467238215.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0e3558/ffffff?text=Deal+No.+3+Boneless+Finger+%26+Prawns';"
+            alt="Deal 3 Boneless Finger Strips and 2kg Prawns" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/85 via-ocean-950/20 to-transparent"></div>
+          <span class="absolute top-4 left-4 bg-ocean-950/90 backdrop-blur text-amber-300 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl border border-white/10">
+            Deal No. 3
+          </span>
+          <!-- Included Cut Thumbnails -->
+          <div class="absolute bottom-3 left-4 flex items-center gap-1.5">
+            <img src="watermarked_img_3891613094884534226.jpg" onerror="this.style.display='none'" alt="2kg Prawns" title="2 kg Prawns" class="w-8 h-8 rounded-lg object-cover border border-white/40 shadow" />
+          </div>
+          <span class="absolute bottom-3 right-4 bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+            Best Value Saver
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-7 flex-1 flex flex-col">
+          <div class="flex items-baseline justify-between mb-4">
+            <h3 class="font-serif text-2xl font-bold text-ocean-950">Double Prawns & Finger</h3>
+          </div>
+
+          <div class="mb-5 pb-5 border-b border-slate-100">
+            <span class="text-xs font-semibold text-slate-400 uppercase block">Complete 3 KG Bundle</span>
+            <div class="flex items-baseline gap-2.5 mt-0.5">
+              <span class="text-3xl font-extrabold text-ocean-900">Rs. 4,400</span>
+              <span class="text-sm font-semibold text-slate-400 line-through">Rs. 4,499</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Special Offer</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>1 kg Boneless Finger</strong> (Skinless, Zero-Bone Strips)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>2 kg Prawns</strong> (Double Portion Export Quality)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+              <span><strong>Free Doorstep Delivery</strong> Across Karachi</span>
+            </li>
+          </ul>
+
+          <button 
+            onclick="addToCart('deal-3', 'Deal No. 3 (1kg Boneless Finger + 2kg Prawns)', 4400)"
+            class="w-full py-3.5 px-5 rounded-2xl bg-ocean-900 hover:bg-ocean-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <span>Add Deal No. 3 to Cart</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUR USP / WHY TAWAKKAL SEAFOOD SECTION (From User's Notes) -->
+  <section id="why-us" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-full">
+            The Tawakkal Promise
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ocean-950 leading-tight">
+            Why 90–95% of People Have Never Tasted Real Export-Quality Seafood
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            For years, the finest catch from our coast went straight to <strong class="text-ocean-900">top fine-dining restaurants</strong> and international exports, leaving local markets with second-tier stock.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            At <strong class="text-ocean-900">Tawakkal Seafood</strong>, we changed that. Now you don’t need to visit crowded, unhygienic fish markets—place your order online and receive fresh, hygienically processed peace right at your doorstep in Karachi.
+          </p>
+
+          <div class="pt-2">
+            <div class="p-4 rounded-2xl bg-ocean-50 border border-ocean-100 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-ocean-900 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-ocean-950 text-sm">Craving Fish Steak or Grilled Fresh Fish?</h4>
+                <p class="text-xs text-slate-600 mt-1">Our precision-cut fillets and steaks hold their moisture and firmness on the grill or pan—just like your favorite seafood restaurant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 USP Cards Grid -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- USP 1 -->
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-ocean-700/30 transition">
+            <div class="w-12 h-12 rounded-2xl bg-ocean-900 text-amber-400 flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-950 mb-2">Top Restaurant Supplier</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              We previously supplied exclusively to top restaurants—now bringing that exact same culinary standard directly to your kitchen table.
+            </p>
+          </div>
+
+          <!-- USP 2 -->
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-ocean-700/30 transition">
+            <div class="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-950 mb-2">Fresh Catch to Hygienic Process</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Every order goes through a strict, sanitized cleaning and temperature-controlled packaging workflow right up to your doorstep.
+            </p>
+          </div>
+
+          <!-- USP 3 -->
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-ocean-700/30 transition">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-ocean-950 flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-950 mb-2">No Need to Visit the Market</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Avoid traffic, wet market floors, and guesswork. Place your order in seconds and we deliver fresh peace directly to your home.
+            </p>
+          </div>
+
+          <!-- USP 4 -->
+          <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-ocean-700/30 transition">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-950 mb-2">Pure Omega-3 Health Benefits</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Fresh, chemical-free seafood is packed with heart-healthy Omega-3 fatty acids, high-absorption lean protein, Vitamin D, and essential minerals.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTY STEAKS & INDIVIDUAL CUTS (Including Sole Fish Fillets) -->
+  <section id="cuts" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-ocean-700 bg-ocean-100 px-3.5 py-1.5 rounded-full mb-3">
+          Steak, Grill & Individual Catch
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ocean-950">Fresh Catch, Fillets & Single Cuts</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+          Craving a restaurant-style fish steak or pan-grilled fillet? Order individual export-grade catch & precision cuts per kg alongside any combo deal.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+      <!-- Item 1: Sole Fish Fillets -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col group">
+        <div class="relative h-48 bg-slate-100 overflow-hidden">
+          <img 
+            src="watermarked_img_1477477792510799103.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/500x350/0e3558/ffffff?text=Sole+Fish+Fillets';"
+            alt="Export Grade Sole Fish Fillets" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-amber-400 text-ocean-950 text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow">
+            Best for Steaks & Grill
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-bold text-base text-ocean-950">Sole Fish Fillets (1 kg)</h3>
+          <p class="text-xs text-slate-500 mt-1.5 flex-1 leading-relaxed">Delicate, 100% boneless export-grade fillets—ideal for pan-seared fish steaks, lemon butter grill & baking.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-ocean-900 text-lg">Rs. 2,400</span>
+            <button onclick="addToCart('cut-sole', 'Sole Fish Fillets (1 kg)', 2400)" class="px-3.5 py-2 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition active:scale-95">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: Whole Silver Pomfret -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col group">
+        <div class="relative h-48 bg-slate-100 overflow-hidden">
+          <img 
+            src="watermarked_img_5215258445899672386.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/500x350/0e3558/ffffff?text=Silver+Pomfret';"
+            alt="Export Grade Silver Pomfret" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-ocean-900 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+            Export Grade
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-bold text-base text-ocean-950">Silver Pomfret (1 kg)</h3>
+          <p class="text-xs text-slate-500 mt-1.5 flex-1 leading-relaxed">Freshly landed Arabian Sea white silver pomfret—cleaned, gutted, and ready for whole grilling or frying.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-ocean-900 text-lg">Rs. 2,300</span>
+            <button onclick="addToCart('cut-pomfret', 'Silver Pomfret (1 kg)', 2300)" class="px-3.5 py-2 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition active:scale-95">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Boneless Finger Fish -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col group">
+        <div class="relative h-48 bg-slate-100 overflow-hidden">
+          <img 
+            src="watermarked_img_13600748292467238215.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/500x350/0e3558/ffffff?text=Boneless+Finger+Fish';"
+            alt="Boneless Fish Finger Strips" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-teal-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+            Zero Bones
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-bold text-base text-ocean-950">Boneless Finger Cut (1 kg)</h3>
+          <p class="text-xs text-slate-500 mt-1.5 flex-1 leading-relaxed">Uniformly sliced, skinless & boneless strips ready for crispy Karachi fried fish, skewers, or air-frying.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-ocean-900 text-lg">Rs. 1,650</span>
+            <button onclick="addToCart('cut-finger', 'Boneless Finger Fish (1 kg)', 1650)" class="px-3.5 py-2 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition active:scale-95">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Export Prawns -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col group">
+        <div class="relative h-48 bg-slate-100 overflow-hidden">
+          <img 
+            src="watermarked_img_3891613094884534226.jpg" 
+            onerror="this.onerror=null;this.src='https://placehold.co/500x350/0e3558/ffffff?text=Export+Quality+Prawns';"
+            alt="Cleaned Wild Export Prawns" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-ocean-900 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+            Wild Arabian Catch
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-bold text-base text-ocean-950">Export-Grade Prawns (1 kg)</h3>
+          <p class="text-xs text-slate-500 mt-1.5 flex-1 leading-relaxed">Sweet, firm Arabian Sea prawns cleaned hygienically—perfect for garlic butter grill, karahi, or tempura.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-ocean-900 text-lg">Rs. 1,800</span>
+            <button onclick="addToCart('cut-prawns', 'Export-Grade Prawns (1 kg)', 1800)" class="px-3.5 py-2 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition active:scale-95">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 5: Surmai Steaks -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition overflow-hidden flex flex-col group">
+        <div class="relative h-48 bg-slate-100 overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" 
+            onerror="this.onerror=null;this.src='https://placehold.co/500x350/0e3558/ffffff?text=Surmai+Fish+Steaks';"
+            alt="Surmai Fish Steaks" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+            Prime Steak Cut
+          </span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-bold text-base text-ocean-950">Surmai Kingfish Steaks (1 kg)</h3>
+          <p class="text-xs text-slate-500 mt-1.5 flex-1 leading-relaxed">Thick, meaty center-cut steaks with a single center bone—unmatched flavor when grilled or pan-roasted.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-ocean-900 text-lg">Rs. 2,100</span>
+            <button onclick="addToCart('cut-surmai', 'Surmai Kingfish Steaks (1 kg)', 2100)" class="px-3.5 py-2 rounded-xl bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-bold transition active:scale-95">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH BENEFITS & QUALITY BANNER -->
+  <section id="health" class="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-r from-ocean-950 via-ocean-900 to-teal-900 text-white p-8 sm:p-12 shadow-xl relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-white/10 px-3 py-1 rounded-full">
+            Wellness & Nutrition
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Why Fresh, Unfrozen Export Seafood Matters for Your Family</h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Unlike stale market fish that loses nutrients over days, freshly processed Arabian Sea catch retains maximum <strong class="text-amber-300">Omega-3 fatty acids, lean protein, iodine, and heart-boosting vitamins</strong>—with clean taste and zero fishy odor.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
+            <span class="bg-white/10 px-3.5 py-2 rounded-xl">♥ Heart & Brain Health (Omega-3)</span>
+            <span class="bg-white/10 px-3.5 py-2 rounded-xl">💪 High Lean Protein</span>
+            <span class="bg-white/10 px-3.5 py-2 rounded-xl">❄️ Hygienic Cold-Chain Delivery</span>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a href="#deals" class="w-full py-4 px-6 rounded-2xl bg-amber-400 hover:bg-amber-300 text-ocean-950 font-extrabold text-center text-sm shadow-lg transition">
+            Claim Free Karachi Delivery
+          </a>
+          <button onclick="openDirectWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <span>Chat With Us on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ocean-950 text-slate-300 border-t border-ocean-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-ocean-900">
+        <div>
+          <span class="font-serif font-bold text-2xl text-white">Tawakkal Seafood</span>
+          <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+            Supplying Karachi homes with the exact same 90–95% export-grade seafood trusted by top restaurants. Hygienically cleaned and delivered free across Karachi.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Updated Karachi Combos</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li>• Deal No. 1: 1kg Pomfret + 1kg Prawns + 1kg Boneless Finger — <strong class="text-white">Rs. 5,300</strong></li>
+            <li>• Deal No. 2: 1kg Prawns + 1kg Surmai + 1kg Boneless Finger — <strong class="text-white">Rs. 5,000</strong></li>
+            <li>• Deal No. 3: 1kg Boneless Finger + 2kg Prawns — <strong class="text-white">Rs. 4,400</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Delivery Coverage</h4>
+          <p class="text-sm text-slate-400">
+            <strong class="text-emerald-400">FREE Doorstep Delivery Across All Karachi:</strong> DHA, Clifton, PECHS, Gulshan-e-Iqbal, North Nazimabad, Bahadurabad, Gulistan-e-Johar, Malir & beyond.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <p>© 2026 Tawakkal Seafood Karachi. All Rights Reserved.</p>
+        <p>Fresh Catch • Hygienic Processing • Doorstep Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cartDrawerBackdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-ocean-950 text-white flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold">Your Seafood Order</h3>
+        <p class="text-xs text-emerald-400 font-medium mt-0.5">✓ Eligible for Free Delivery in Karachi</p>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Checkout Form & Total -->
+    <div class="p-6 bg-slate-50 border-t border-slate-200 space-y-4">
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+          <input id="custName" type="text" placeholder="e.g. Ahmed Khan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800 bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Karachi Area / Neighborhood</label>
+          <select id="custArea" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800 bg-white mb-2">
+            <option value="DHA / Clifton">DHA / Clifton (Free Delivery)</option>
+            <option value="PECHS / Bahadurabad / Tariq Road">PECHS / Bahadurabad / Tariq Road (Free Delivery)</option>
+            <option value="Gulshan-e-Iqbal / Gulistan-e-Johar">Gulshan-e-Iqbal / Gulistan-e-Johar (Free Delivery)</option>
+            <option value="North Nazimabad / Federal B Area">North Nazimabad / Federal B Area (Free Delivery)</option>
+            <option value="Malir / Shah Faisal / Korangi">Malir / Shah Faisal / Korangi (Free Delivery)</option>
+            <option value="Other Karachi Area">Other Karachi Area (Free Delivery)</option>
+          </select>
+          <input id="custAddress" type="text" placeholder="House / Flat #, Street, Block or Phase" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800 bg-white" />
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-200 space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Delivery Fee (All Karachi)</span>
+          <span class="font-bold text-emerald-600">FREE</span>
+        </div>
+        <div class="flex justify-between text-lg font-extrabold text-ocean-950">
+          <span>Total Payable</span>
+          <span id="cartTotalDisplay">Rs. 0</span>
+        </div>
+      </div>
+
+      <button onclick="checkoutViaWhatsApp()" class="w-full py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2.5 active:scale-95">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>Confirm Order on WhatsApp</span>
+      </button>
+
+      <button onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">
+        Copy Order Details to Clipboard
+      </button>
+    </div>
+  </aside>
+
+  <!-- STORE OWNER WHATSAPP NUMBER MODAL -->
+  <div id="settingsModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-ocean-950">Store WhatsApp Number</h3>
+        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Enter your Tawakkal Seafood WhatsApp business number (with country code 92, e.g., <code class="bg-slate-100 px-1.5 py-0.5 rounded">923001234567</code>) so customer orders go straight to your chat.
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (923XXXXXXXXX)</label>
+        <input id="storePhoneInput" type="text" placeholder="923001234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="saveStorePhone()" class="px-5 py-2 rounded-xl text-xs font-bold bg-ocean-900 text-white hover:bg-ocean-800">Save Number</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION (Replaces alert()) -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="bg-ocean-950 text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Added to cart!</span>
+    </div>
+  </div>
+
+  <script>
+    // Application State
+    let cart = [];
+    // Default placeholder WhatsApp number (Owner can customize anytime via header button)
+    let storeWhatsApp = localStorage.getItem('tawakkal_wa_number') || '923000000000';
+
+    // Initialize UI on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePhoneDisplay();
+      renderCart();
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function addToCart(id, name, price) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`Added "${name}" to your order!`);
+      toggleCart(true);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartBadge');
+      const totalDisplay = document.getElementById('cartTotalDisplay');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalItems;
+      totalDisplay.textContent = `Rs. ${totalPrice.toLocaleString()}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+            </div>
+            <p class="font-bold text-slate-700">Your cart is empty</p>
+            <p class="text-xs text-slate-500 mt-1">Select one of our 3 Karachi Combo Deals or fresh fillets to start your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <h4 class="font-bold text-sm text-ocean-950 leading-snug">${item.name}</h4>
+            <span class="text-xs font-semibold text-teal-700">Rs. ${item.price.toLocaleString()} each</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-1">
+            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center">−</button>
+            <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('custName').value.trim() || 'Valued Customer';
+      const area = document.getElementById('custArea').value;
+      const street = document.getElementById('custAddress').value.trim();
+      const address = street ? `${area} — ${street}` : `${area} (Exact pin to be shared)`;
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      let lines = [
+        `*NEW ORDER — TAWAKKAL SEAFOOD (KARACHI)*`,
+        `----------------------------------`,
+        `*Customer:* ${name}`,
+        `*Delivery Area:* ${address}`,
+        ``,
+        `*Order Items:*`
+      ];
+
+      cart.forEach((item, index) => {
+        lines.push(`${index + 1}. ${item.name} x${item.qty} = Rs. ${(item.price * item.qty).toLocaleString()}`);
+      });
+
+      lines.push(``);
+      lines.push(`*Delivery Charges:* FREE (All Karachi)`);
+      lines.push(`*Total Payable:* Rs. ${total.toLocaleString()}`);
+      lines.push(`----------------------------------`);
+      lines.push(`Please confirm my fresh export-grade seafood order!`);
+
+      return lines.join('\n');
+    }
+
+    function checkoutViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Please add at least one deal or item first.');
+        return;
+      }
+      const message = encodeURIComponent(buildOrderMessage());
+      const cleanPhone = storeWhatsApp.replace(/[^0-9]/g, '');
+      const url = cleanPhone && cleanPhone !== '923000000000'
+        ? `https://wa.me/${cleanPhone}?text=${message}`
+        : `https://wa.me/?text=${message}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openDirectWhatsApp() {
+      const text = encodeURIComponent('Assalam-o-Alaikum Tawakkal Seafood! I would like to inquire about your export-quality Karachi seafood deals.');
+      const cleanPhone = storeWhatsApp.replace(/[^0-9]/g, '');
+      const url = cleanPhone && cleanPhone !== '923000000000'
+        ? `https://wa.me/${cleanPhone}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Your cart is empty!');
+        return;
+      }
+      const text = buildOrderMessage();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Order summary copied to clipboard!');
+    }
+
+    // Store Owner Phone Configuration
+    function openSettingsModal() {
+      document.getElementById('storePhoneInput').value = storeWhatsApp === '923000000000' ? '' : storeWhatsApp;
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveStorePhone() {
+      const val = document.getElementById('storePhoneInput').value.trim().replace(/[^0-9]/g, '');
+      if (val.length >= 10) {
+        storeWhatsApp = val;
+        localStorage.setItem('tawakkal_wa_number', val);
+        updatePhoneDisplay();
+        showToast('WhatsApp order number saved!');
+        closeSettingsModal();
+      } else {
+        showToast('Please enter a valid number starting with 92...');
+      }
+    }
+
+    function updatePhoneDisplay() {
+      const el = document.getElementById('headerPhoneDisplay');
+      if (storeWhatsApp && storeWhatsApp !== '923000000000') {
+        el.textContent = `+${storeWhatsApp}`;
+      } else {
+        el.textContent = 'Set WhatsApp';
+      }
+    }
+  </script>
+</body>
+</html>
