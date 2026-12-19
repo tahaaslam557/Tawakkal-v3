@@ -35,6 +35,30 @@
     return [...new Set([...included, ...sameCategory, ...others])].slice(0, 4);
   }
 
+  // Two items from the categories this one doesn't cover, so they rarely repeat "You may also like".
+  function extraProducts() {
+    const covered = new Set([product.category, ...included.map((item) => item.category)]);
+    const others = [...products.values()].filter((item) => item.type === "product" && item !== product && !included.includes(item));
+    const firstPerCategory = others.filter((item, index) => others.findIndex(({ category }) => category === item.category) === index);
+    return [...new Set([...firstPerCategory.filter((item) => !covered.has(item.category)), ...firstPerCategory])].slice(0, 2);
+  }
+
+  function priceMarkup() {
+    const saving = (product.oldPrice || 0) - product.price;
+    return `<strong>${formatPrice(product.price)}</strong>${isDeal ? "" : " / kg"}`
+      + (saving > 0 ? ` <s><span class="sr-only">Was </span>${formatPrice(product.oldPrice)}</s> <span class="price-save">Save ${formatPrice(saving)} (${Math.round(saving / product.oldPrice * 100)}% off)</span>` : "");
+  }
+
+  function miniCard(item) {
+    const name = escapeHtml(item.shortName || item.name);
+    return `<li class="mini-card" data-id="${item.id}">
+      <img src="${item.image}" alt="" width="56" height="56" loading="lazy">
+      <div><a href="${productUrl(item.id)}">${name}</a><p class="mini-price">${formatPrice(item.price)}${item.type === "deal" ? "" : " / kg"}</p></div>
+      <button type="button" class="mini-add" data-add aria-label="Add ${item.type === "deal" ? "" : "1 kg of "}${name} to bag">+ Add</button>
+      ${item.contents ? `<p class="mini-contents">${escapeHtml(item.contents)}</p>` : ""}
+    </li>`;
+  }
+
   function arrow(step, label) {
     return `<button type="button" class="gallery-arrow" data-step="${step}" aria-label="${label}"><span aria-hidden="true">${step < 0 ? "&lsaquo;" : "&rsaquo;"}</span></button>`;
   }
@@ -48,7 +72,8 @@
     `<span aria-current="page">${escapeHtml(title)}</span>`,
   ].join(separator);
   const names = [product.localName, product.englishName].filter(Boolean).join(" · ");
-  const bullets = [isDeal ? "Cleaned and packed hygienically" : "Cleaned on request", "Delivered fresh across Karachi", "Weighed before dispatch"];
+  const otherDeals = [...products.values()].filter((item) => item.type === "deal" && item !== product);
+  const bullets = [...(product.highlight ? [product.highlight] : []), isDeal ? "Cleaned and packed hygienically" : "Cleaned on request", "Delivered fresh across Karachi", "Weighed before dispatch"];
   const slideMarkup = photoList.map((photo, index) => (
     `<div class="gallery-slide"><img data-src="${photo.src}" alt="${escapeHtml(photo.alt)}"${index ? "" : ' fetchpriority="high"'}></div>`
   )).join("");
@@ -59,7 +84,7 @@
   page.innerHTML = `
     <nav class="breadcrumb" aria-label="Breadcrumb">${breadcrumb}</nav>
     <div class="product-layout" data-id="${product.id}">
-      <div class="gallery" role="group" aria-label="Photos of ${escapeHtml(title)}">
+      <div class="gallery${many ? "" : " gallery-single"}" role="group" aria-label="Photos of ${escapeHtml(title)}">
         <div class="gallery-main">
           <div class="gallery-track" id="gallery-track" tabindex="-1">${slideMarkup}</div>
           ${many ? arrow(-1, "Previous photo") + arrow(1, "Next photo") : ""}
@@ -73,25 +98,32 @@
         <p class="product-type">${isDeal ? "COMBO DEAL NO. " + product.number : escapeHtml(product.label)}</p>
         <h1>${escapeHtml(title)}</h1>
         ${names ? `<p class="product-names">${escapeHtml(names)}</p>` : ""}
-        <p><span class="fresh-badge">Fresh Catch</span></p>
-        <p class="product-price">${isDeal ? dealPrice(product) : `<strong>${formatPrice(product.price)}</strong> / kg`}</p>
+        <p class="product-badges"><span class="delivery-badge">Free Karachi Delivery</span><span class="fresh-badge">Fresh Catch</span></p>
+        <p class="product-price">${priceMarkup()}</p>
         <p>${escapeHtml(isDeal ? product.audience : product.description + ", selected fresh for Karachi kitchens.")}</p>
         ${isDeal ? `<h2>${escapeHtml(product.bundle)}</h2><ul class="checklist">${dealItems(product)}</ul>` : ""}
         <ul class="${isDeal ? "product-notes" : "checklist"}">${bullets.map((text) => `<li>${text}</li>`).join("")}</ul>
         <div class="product-order">
+          <p class="quantity-label">Select quantity</p>
+          <div class="quantity-presets" role="group" aria-label="Quick quantity">${[1, 2, 3].map((value) => `<button type="button" data-preset="${value}">${formatQuantity(product, value)}</button>`).join("")}</div>
           <div class="product-quantity" role="group" aria-label="${isDeal ? "Number of bundles" : "Weight in kg"}">
-            <span class="quantity-label">${isDeal ? "Bundles" : "Weight"}</span>
             <button type="button" data-change="-1" aria-label="${isDeal ? "One bundle less" : "1 kg less"}">−</button>
             <output id="product-quantity"></output>
             <button type="button" data-change="1" aria-label="${isDeal ? "One bundle more" : "1 kg more"}">+</button>
           </div>
-          <p class="product-total">Total <strong id="product-total" aria-live="polite"></strong></p>
+          <p class="product-total">Total: <strong id="product-total" aria-live="polite"></strong></p>
         </div>
         <div class="product-actions">
           <button type="button" class="button button-dark product-add" data-add>Add to Bag</button>
           <a class="button button-whatsapp product-whatsapp" id="product-whatsapp" target="_blank" rel="noopener noreferrer">${WHATSAPP_ICON}Order on WhatsApp</a>
         </div>
         <ul class="product-trust"><li>Free Karachi Delivery</li><li>Cash on Delivery</li><li>Fresh Catch</li></ul>
+        <div class="product-extras">
+          <h2>${isDeal ? "More combo deals" : "Popular combo deals"}</h2>
+          <ul class="mini-deals">${otherDeals.map(miniCard).join("")}</ul>
+          <h2>Complete your order</h2>
+          <ul class="mini-products">${extraProducts().map(miniCard).join("")}</ul>
+        </div>
       </div>
     </div>
     <section class="related" aria-labelledby="related-title">
@@ -104,6 +136,7 @@
   // Quantity, total and WhatsApp order. The bag stores whole kilograms, so the step is 1 kg.
   let quantity = 1;
   const addButton = page.querySelector(".product-add");
+  const presetButtons = [...page.querySelectorAll("[data-preset]")];
   const quantityButtons = [...page.querySelectorAll("[data-change]")];
 
   function updateQuantity() {
@@ -113,12 +146,19 @@
     page.querySelector("#product-total").textContent = total;
     page.querySelector("#product-whatsapp").href = whatsappLink(`Hi, I want to order ${ordered} (${total})`);
     addButton.dataset.quantity = quantity;
+    for (const button of presetButtons) button.setAttribute("aria-pressed", String(Number(button.dataset.preset) === quantity));
     quantityButtons[0].disabled = quantity === 1;
     quantityButtons[1].disabled = quantity === 99;
   }
   for (const button of quantityButtons) {
     button.addEventListener("click", () => {
       quantity = Math.max(1, Math.min(99, quantity + Number(button.dataset.change)));
+      updateQuantity();
+    });
+  }
+  for (const button of presetButtons) {
+    button.addEventListener("click", () => {
+      quantity = Number(button.dataset.preset);
       updateQuantity();
     });
   }

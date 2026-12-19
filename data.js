@@ -2,6 +2,7 @@
 
 // Everything the shop sells. Change names, prices and photos here; every page and the bag read this list.
 // type "product" is priced per kg. type "deal" is a fixed price per bundle.
+// "highlight" (optional) is an extra tick on the product page. "oldPrice" (optional) shows the old price and the saving there.
 // "gallery" is the list of photos on the product page. Without one, the page shows the card photo.
 // Photo sizes are listed in IMAGES.md and galleries in MEDIA.md.
 function photos(slug, count, alt) {
@@ -20,7 +21,7 @@ const CATALOGUE = [
   { type: "product", id: "snapper", category: "fish", name: "Red Snapper", label: "WHOLE FISH", description: "Whole red snapper", price: 1900, image: "assets/products/snapper.jpg", alt: "Whole red snapper" },
   { type: "product", id: "rohu", category: "fish", name: "Rohu", localName: "Rohu", englishName: "Freshwater carp", label: "WHOLE FISH", description: "Whole freshwater carp", price: 980, image: "assets/products/rohu.jpg", alt: "Whole freshwater carp" },
   // TODO: confirm price and name with the client. Rs. 2,400 is "Sole Fish Fillets" on their older page, which lists "Boneless Finger Cut" at Rs. 1,650.
-  { type: "product", id: "sole-fillets", category: "fish", name: "Sole Fillets", englishName: "Boneless finger fish", label: "BONELESS FILLETS", description: "Boneless sole fish fillets", price: 2400, image: "assets/products/sole-fillets.jpg", alt: "Five raw sole fillets", gallery: photos("sole-fillets", 13, "Fresh Sole Fillets") },
+  { type: "product", id: "sole-fillets", category: "fish", name: "Sole Fillets", englishName: "Boneless finger fish", label: "BONELESS FILLETS", description: "Boneless sole fish fillets", highlight: "Ideal for pan-searing, grilling and baking", price: 2400, image: "assets/products/sole-fillets.jpg", alt: "Five raw sole fillets", gallery: photos("sole-fillets", 13, "Fresh Sole Fillets") },
   { type: "product", id: "tiger-prawns", category: "prawns", name: "Tiger Prawns", localName: "Jheenga", label: "PRAWNS", description: "Large, shell-on prawns", price: 1850, image: "assets/products/tiger-prawns.jpg", alt: "Raw shell-on prawns", gallery: photos("tiger-prawns", 5, "Fresh Tiger Prawns") },
   { type: "product", id: "white-prawns", category: "prawns", name: "White Prawns", localName: "Jheenga", label: "PRAWNS", description: "Medium shell-on prawns", price: 1450, image: "assets/products/white-prawns.jpg", alt: "Medium shell-on prawns", gallery: photos("white-prawns", 3, "Fresh White Prawns") },
   { type: "product", id: "peeled-prawns", category: "prawns", name: "Peeled Prawns", localName: "Jheenga", label: "PRAWNS", description: "Raw prawns with shells removed", price: 2100, image: "assets/products/peeled-prawns.jpg", alt: "Raw prawns with shells removed" },
